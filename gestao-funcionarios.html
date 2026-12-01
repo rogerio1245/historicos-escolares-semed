@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102033">
+<title>Gestão de Funcionários — Anadia</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Gestão de Funcionários Anadia","short_name":"Gestão Anadia","start_url":".","display":"standalone","background_color":"%23102033","theme_color":"%23102033","icons":[{"src":"https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Bras%C3%A3o_de_Anadia.png/192px-Bras%C3%A3o_de_Anadia.png","sizes":"192x192","type":"image/png"}]}'>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--navy:#102033;--panel:#172b40;--blue:#24527a;--blue2:#2e6fa5;--orange:#f39a21;--ink:#edf4fb;--muted:#a9bbcd;--line:#2a4560;--red:#9e3c3c;--green:#2e7d4f;--yellow:#b8860b}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--ink);font:16px Arial,sans-serif}
+header{background:var(--blue);padding:24px max(18px,calc((100% - 1100px)/2));border-bottom:5px solid var(--orange);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+header h1{margin:0 0 7px;font-size:clamp(22px,4vw,32px)}header p{margin:0;color:#d9e8f5}
+main{max-width:1100px;margin:22px auto;padding:0 16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.stat span{display:block;color:var(--muted);font-weight:bold;font-size:13px}.stat strong{font-size:30px;display:block;margin-top:7px}
+h2{font-size:20px;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+label{display:block;color:var(--muted);font-weight:bold;font-size:13px;margin-bottom:7px}
+input,select{width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#20364d;color:var(--ink);font-size:16px}
+input:disabled,select:disabled{opacity:.7;cursor:not-allowed}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+button{border:0;border-radius:10px;padding:12px 16px;font-weight:bold;font-size:14px;cursor:pointer;background:var(--blue2);color:white}
+button.orange{background:var(--orange);color:#172333}button.gray{background:#3b5065}button.danger{background:var(--red)}button.green{background:var(--green)}button.purple{background:#6a4c93}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:10px}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:900px;background:#172b40}
+th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:14px}
+th{background:#203b55;color:#c7d8e7}td .mini{padding:7px 9px;margin:2px;font-size:12px}
+.num{font-weight:bold;font-size:16px;text-align:center}
+.num.j{color:#7ee2a8}.num.n{color:#ff9b9b}.num.l{color:#9bc4ff}.num.f{color:#f39a21}.num.p{color:#c39bd3}.num.m{color:#e91e63}
+.note{color:var(--muted);font-size:13px;line-height:1.5}
+footer{color:var(--muted);text-align:center;padding:20px;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:520px;width:100%;max-height:85vh;overflow:auto}
+.modal h3{margin:0 0 12px}
+#loginScreen{position:fixed;inset:0;background:var(--navy);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.login-box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:40px;max-width:400px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.login-box h1{color:var(--orange);margin-top:0;font-size:24px}
+.login-box .field{text-align:left;margin-bottom:15px}.login-box button{width:100%;margin-top:10px}
+.periodo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.periodo label{color:var(--ink)}
+#chartsPanel{display:none}.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.chart-container{position:relative;height:300px;width:100%}
+@media(max-width:800px){.charts-grid{grid-template-columns:1fr}}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.filters{grid-template-columns:1fr}}
+#printArea{display:none}
+
+/* Estilos para a coluna de ações */
+.tablewrap { overflow-x: auto; }
+th:last-child, td:last-child { width: 140px; min-width: 140px; text-align: center; }
+.action-buttons { display: flex; gap: 4px; justify-content: center; align-items: center; flex-wrap: nowrap; }
+.action-buttons .mini { padding: 6px 8px; font-size: 14px; min-width: 32px; display: flex; align-items: center; justify-content: center; transition: transform 0.1s; margin: 0; }
+.action-buttons .mini:hover { transform: scale(1.1); }
+th:nth-child(9), td:nth-child(9) { width: 70px; text-align: center; }
+
+/* Classes das imagens (tela) */
+.logo-prefeitura { width: 220px; height: auto; }
+.brasao-anadia { width: 150px; height: auto; }
+
+@media print{
+  @page{margin:15mm 12mm 22mm 12mm}
+  body{background:white;color:#111;font:12px Arial,sans-serif;padding:0;margin:0}
+  header,main,footer,.modal,#chartsPanel,#loginScreen{display:none!important}
+  #printArea{display:block!important;position:relative;z-index:1}
+  #printArea::after{content:"Desenvolvido por Wandrik Santos";position:fixed;bottom:0;left:0;right:0;text-align:center;font-size:8px;color:#333;padding:2px 0;background:white}
+  body.print-boletim @page{size:A4 landscape}
+  
+  .pr-header{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #333;padding-bottom:10px;margin-bottom:20px}
+  .pr-logo{ max-width:110px; max-height:70px; height:auto; object-fit:contain; }
+  .brasao-anadia { max-width:100px; max-height:65px; height:auto; object-fit:contain; }
+  .logo-prefeitura { max-width:160px; max-height:65px; height:auto; object-fit:contain; }
+  .pr-header-text{text-align:center;flex:1;line-height:1.3;padding:0 15px}
+  .pr-header .pr-estado{font-weight:bold;font-size:14px;text-transform:uppercase;margin:0}
+  .pr-header .pr-pref{font-weight:bold;font-size:14px;text-transform:uppercase;margin:0}
+  .pr-header .pr-sec{font-weight:bold;font-size:12px;text-transform:uppercase;margin:0}
+  .pr-header .pr-titulo{font-weight:bold;font-size:15px;margin-top:8px;text-transform:uppercase}
+  .pr-header .pr-periodo{font-size:11px;margin-top:4px}
+  .pr-unidade{text-align:center;font-weight:bold;font-size:13px;text-transform:uppercase;margin:15px 0 6px;padding:6px;border:1px solid #333;background:#f0f0f0}
+  
+  /* Correção definitiva da Tabela de Impressão */
+  table{width:100%; border-collapse:collapse; background:white; color:#111; table-layout:auto !important}
+  
+  th, td {
+    border: 1px solid #555;
+    padding: 4px 2px;
+    font-size: 8px;
+    vertical-align: middle;
+    text-align: center;
+    line-height: 1.2;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+  
+  th {
+    background: #e9e9e9 !important;
+    color: #111;
+    text-transform: uppercase;
+    font-size: 7.5px;
+    font-weight: bold;
+    padding: 4px 1px;
+  }
+
+  td.nome {
+    white-space: nowrap !important; 
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+    text-align: left !important;
+    padding-left: 4px;
+  }
+  
+  td.c { text-align: center !important; }
+  .num { color: #111 !important; font-size: 9px; font-weight: bold; }
+  
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  .pr-quebra { page-break-before: always; }
+  
+  .pr-assinaturas-container { display: flex; justify-content: space-between; margin-top: 50px; page-break-inside: avoid; gap: 20px; }
+  .pr-assinatura { width: 45%; text-align: center; }
+  .pr-assinatura .linha { width: 100%; margin: 0 auto; border-top: 1px solid #333; padding-top: 6px; font-size: 11px; font-weight: bold; text-transform: uppercase; min-height: 16px; }
+  .pr-assinatura .cargo { font-size: 10px; font-weight: normal; margin-top: 3px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div id="loginScreen">
+  <div class="login-box">
+    <h1>Gestão Escolar</h1>
+    <p class="note" style="margin-bottom:20px">Acesso Restrito</p>
+    <div class="field"><label for="loginUser">USUÁRIO</label><input type="text" id="loginUser" placeholder="Ex.: admin ou escola01" autocomplete="username"></div>
+    <div class="field"><label for="loginPass">SENHA</label><input type="password" id="loginPass" placeholder="Digite sua senha..." autocomplete="current-password"></div>
+    <button class="orange" onclick="fazerLogin()">Entrar no Sistema</button>
+    <p class="note" style="margin-top:15px;font-size:11px">Esqueceu a senha? Contate o Administrador.</p>
+  </div>
+</div>
+
+<header>
+  <div>
+    <h1>Gestão de Funcionários — Anadia</h1>
+    <p id="subtituloHeader">Rede Municipal • Cadastro, vínculos, lotação e faltas</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="green" id="btnAlterarSenha" onclick="abrirModalSenha()" style="display:none">🔑 Alterar Minha Senha</button>
+    <button class="danger" id="btnSair" onclick="sairSistema()" style="display:none">Sair (Logoff)</button>
+  </div>
+</header>
+
+<main style="display:none" id="appMain">
+<section class="stats" id="statsPanel">
+  <div class="stat"><span>TOTAL DE SERVIDORES</span><strong id="total">0</strong></div>
+  <div class="stat"><span>EFETIVOS</span><strong id="efetivos">0</strong></div>
+  <div class="stat"><span>CONTRATADOS</span><strong id="contratados">0</strong></div>
+  <div class="stat"><span>COMISSIONADOS</span><strong id="comissionados">0</strong></div>
+</section>
+
+<section class="panel" id="chartsPanel">
+  <h2>Visão Geral (Gráficos)</h2>
+  <div class="charts-grid">
+    <div><p class="note" style="text-align:center;margin-bottom:5px">Funcionários por Vínculo</p><div class="chart-container"><canvas id="chartVinculo"></canvas></div></div>
+    <div><p class="note" style="text-align:center;margin-bottom:5px">Top 5 Cargos</p><div class="chart-container"><canvas id="chartCargo"></canvas></div></div>
+    <div><p class="note" style="text-align:center;margin-bottom:5px">Funcionários por Unidade</p><div class="chart-container"><canvas id="chartUnidade"></canvas></div></div>
+    <div><p class="note" style="text-align:center;margin-bottom:5px">Funcionários por Função</p><div class="chart-container"><canvas id="chartFuncao"></canvas></div></div>
+    <div><p class="note" style="text-align:center;margin-bottom:5px">Faltas por Tipo (período filtrado)</p><div class="chart-container"><canvas id="chartFaltas"></canvas></div></div>
+    <div><p class="note" style="text-align:center;margin-bottom:5px">Top 10 Funcionários com Mais Faltas</p><div class="chart-container"><canvas id="chartTopFaltas"></canvas></div></div>
+  </div>
+</section>
+
+<section class="panel formpanel">
+  <h2 id="formTitle">Cadastrar funcionário</h2>
+  <form id="form">
+    <div class="grid">
+      <div><label for="escola">ESCOLA / UNIDADE *</label><select id="escola" required></select></div>
+      <div><label for="matricula">MATRÍCULA *</label><input id="matricula" required inputmode="numeric" maxlength="20" placeholder="Somente números"></div>
+      <div><label for="nome">NOME COMPLETO *</label><input id="nome" required placeholder="Ex.: MARIA SILVA LIMA"></div>
+      <div><label for="cpf">CPF *</label><input id="cpf" required inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></div>
+      <div><label for="cargo">CARGO OFICIAL *</label><select id="cargo" required></select></div>
+      <div>
+        <label for="funcao">FUNÇÃO / ATUAÇÃO *</label>
+        <input id="funcao" required list="funcoesList" placeholder="Ex.: 5º Ano, Maternal, Secretaria">
+        <datalist id="funcoesList">
+          <option value="PROFESSOR"><option value="PROFESSOR DE APOIO"><option value="DIRETOR"><option value="DIRETOR ADJUNTO">
+          <option value="AGENTE ADMINISTRATIVO"><option value="VIGILANTE"><option value="MOTORISTA"><option value="COZINHEIRO">
+          <option value="AUXILIAR DE SERVIÇOS GERAIS"><option value="COORDENADOR"><option value="CHEFE DE GABINETE"><option value="PROFISSIONAL DE APOIO">
+        </datalist>
+      </div>
+      <div><label for="vinculo">VÍNCULO *</label><select id="vinculo"><option>EFETIVO</option><option>CONTRATADO</option><option>COMISSIONADO</option></select></div>
+      <div><label for="carga">CARGA HORÁRIA *</label><input id="carga" required placeholder="Ex.: 40h, 25h, 30h"></div>
+    </div>
+    <div class="actions">
+      <button class="orange" type="submit" id="saveBtn">+ Adicionar à lista</button>
+      <button type="button" class="gray" onclick="resetForm()">Limpar</button>
+    </div>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Lista de servidores</h2>
+  <div class="filters no-print" id="filtrosBusca">
+    <input id="busca" placeholder="Buscar matrícula, nome, função..." oninput="render()">
+    <select id="fEscola" onchange="render()"></select>
+    <select id="fVinculo" onchange="render()">
+      <option value="">Todos os vínculos</option>
+      <option>EFETIVO</option><option>CONTRATADO</option><option>COMISSIONADO</option>
+    </select>
+    <select id="fCargo" onchange="render()"></select>
+    <select id="fFalta" onchange="render()">
+      <option value="">Todos (sem filtro de falta)</option>
+      <option value="JUSTIFICADA">Com F. Justificada</option>
+      <option value="NAO_JUSTIFICADA">Com F. Não Justificada</option>
+      <option value="LICENCA_MEDICA">Com Licença Médica</option>
+      <option value="LICENCA_MATERNIDADE">Com Licença Maternidade</option>
+      <option value="FERIAS">Com Férias</option>
+      <option value="PERMUTA">Com Permuta</option>
+    </select>
+  </div>
+
+  <div class="periodo no-print">
+    <div><label for="periodoDe">PERÍODO DE (dd/mm/aaaa)</label><input id="periodoDe" placeholder="Ex.: 01/03/2026" oninput="render()"></div>
+    <div><label for="periodoAte">PERÍODO ATÉ (dd/mm/aaaa)</label><input id="periodoAte" placeholder="Ex.: 31/03/2026" oninput="render()"></div>
+  </div>
+
+  <div class="actions no-print">
+    <button onclick="exportCSV()">📊 Exportar CSV (Excel)</button>
+    <button class="orange" onclick="imprimirBoletim()">🖨️ Imprimir Boletim</button>
+    <button class="purple" onclick="imprimirListaGeral()">📋 Imprimir Lista Geral</button>
+    <button class="green" onclick="abrirModalEmail()">📧 Enviar por E-mail</button>
+    <button class="gray" onclick="backup()" id="btnBackup">💾 Baixar cópia de segurança</button>
+    <label id="lblRestore" style="display:flex;align-items:center;gap:7px;margin:0;padding:8px">
+      <input type="file" id="restoreFile" accept=".json" onchange="restore(event)" style="max-width:190px"> 📥 Restaurar cópia
+    </label>
+    <button class="green" onclick="baixarCopiaParaEnvio()" id="btnEnviarSemed" style="display:none">📤 Gerar cópia para enviar à SEMED</button>
+  </div>
+  <p class="note">Os registros ficam salvos neste navegador. Exporte CSV ou baixe cópia regularmente.</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr>
+        <th>Nº</th><th>Escola / Unidade</th><th>Matrícula</th><th>Nome</th><th>CPF</th><th>Cargo</th><th>Função</th><th>Vínculo</th><th>Carga</th>
+        <th>F. Just.</th><th>F. Não Just.</th><th>Lic. Méd.</th><th>Lic. Mat.</th><th>Férias</th><th>Permuta</th><th class="no-print">Ações</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p id="empty" class="note" style="display:none">Nenhum funcionário cadastrado até o momento.</p>
+</section>
+
+<section class="panel no-print" id="adminPanelAcesso" style="display:none;border:2px solid var(--orange)">
+  <h2>🔐 Gerenciar Acessos das Unidades</h2>
+  <p class="note">Crie usuário e senha para cada escola. Senhas são guardadas com hash SHA-256.</p>
+  <div class="tablewrap">
+    <table style="min-width:600px">
+      <thead><tr><th>Unidade / Escola</th><th>Usuário (Login)</th><th>Senha</th><th style="text-align:center">Status</th><th style="text-align:center">Ação</th></tr></thead>
+      <tbody id="accessRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel no-print" id="adminPanelEscolas" style="display:none">
+  <h2>Escolas / Unidades cadastradas</h2>
+  <p class="note">16 escolas + SEMED. Edite os nomes conforme necessário.</p>
+  <div class="grid" id="schoolEditor"></div>
+  <div class="actions no-print">
+    <button onclick="saveSchools()">Salvar nomes das escolas</button>
+    <button class="gray" onclick="resetSchools()">Restaurar lista padrão</button>
+  </div>
+</section>
+
+<section class="panel no-print" id="adminPanelAssinatura" style="display:none">
+  <h2>✍️ Diretores e Secretário(a) de Educação (assinaturas)</h2>
+  <p class="note">
+    Cadastre o nome da diretora (ou diretor) de cada escola. O nome do(a) Secretário(a) de Educação aparecerá automaticamente ao lado direito da assinatura em todos os boletins.
+  </p>
+  
+  <div class="grid" style="margin-bottom: 20px;">
+    <div>
+      <label for="nomeSecretario">NOME DO(A) SECRETÁRIO(A) DE EDUCAÇÃO</label>
+      <input type="text" id="nomeSecretario" placeholder="Ex.: MARIA JOSÉ DA SILVA">
+    </div>
+    <div>
+      <label for="cargoSecretario">CARGO DO(A) SECRETÁRIO(A)</label>
+      <input type="text" id="cargoSecretario" value="Secretário(a) de Educação">
+    </div>
+  </div>
+
+  <div class="tablewrap">
+    <table style="min-width:700px">
+      <thead><tr>
+        <th>Unidade / Escola</th>
+        <th style="width:30%">Nome da Diretora/Diretor</th>
+        <th style="width:15%">Cargo</th>
+      </tr></thead>
+      <tbody id="diretorasRows"></tbody>
+    </table>
+  </div>
+  <div class="actions no-print">
+    <button class="green" onclick="salvarDiretoras()">💾 Salvar todas as assinaturas</button>
+  </div>
+</section>
+</main>
+
+<footer>Gestão de Funcionários • Anadia<br>Desenvolvido por Wandrik Santos</footer>
+<div id="printArea"></div>
+
+<!-- Modal senha -->
+<div class="modal" id="modalSenha"><div class="box">
+  <h3>🔑 Alterar Minha Senha (Admin)</h3>
+  <div class="grid" style="grid-template-columns:1fr;gap:10px;margin-top:15px">
+    <div><label for="senhaAtual">SENHA ATUAL</label><input type="password" id="senhaAtual"></div>
+    <div><label for="novaSenha">NOVA SENHA</label><input type="password" id="novaSenha"></div>
+    <div><label for="confirmaSenha">CONFIRMAR NOVA SENHA</label><input type="password" id="confirmaSenha"></div>
+  </div>
+  <div class="actions"><button class="green" onclick="salvarNovaSenha()">Salvar</button><button class="gray" onclick="fecharModalSenha()">Cancelar</button></div>
+</div></div>
+
+<!-- Modal faltas -->
+<div class="modal" id="modalFalta"><div class="box">
+  <h3 id="modalFaltaTitle">Registrar falta</h3>
+  <p class="note" id="modalFaltaInfo"></p>
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div><label for="faltaData">DATA *</label><input type="date" id="faltaData" required></div>
+    <div><label for="faltaTipo">TIPO *</label><select id="faltaTipo">
+      <option value="JUSTIFICADA">JUSTIFICADA</option>
+      <option value="NAO_JUSTIFICADA">NÃO JUSTIFICADA</option>
+      <option value="LICENCA_MEDICA">LICENÇA MÉDICA</option>
+      <option value="LICENCA_MATERNIDADE">LICENÇA MATERNIDADE</option>
+      <option value="FERIAS">FÉRIAS</option>
+      <option value="PERMUTA">PERMUTA</option>
+    </select></div>
+    <div style="grid-column:1/-1"><label for="faltaObs">OBSERVAÇÃO</label><input id="faltaObs" placeholder="Ex.: atestado nº 123"></div>
+  </div>
+  <div class="actions"><button class="green" onclick="salvarFalta()">Salvar falta</button><button class="gray" onclick="fecharFaltas()">Fechar</button></div>
+  <h3 style="margin-top:18px">Histórico de faltas</h3>
+  <div id="faltasLista" class="note">Nenhuma falta registrada.</div>
+</div></div>
+
+<!-- Modal E-mail -->
+<div class="modal" id="modalEmail"><div class="box">
+  <h3>📧 Enviar por E-mail</h3>
+  <p class="note">Escolha como deseja enviar o boletim.</p>
+  <div class="grid" style="grid-template-columns:1fr;gap:14px;margin-top:15px">
+    <div>
+      <label for="emailDest">DESTINATÁRIO(S) (separe por vírgula) *</label>
+      <input type="text" id="emailDest" placeholder="exemplo@email.com, outro@email.com">
+    </div>
+    <div>
+      <label for="emailAssunto">ASSUNTO</label>
+      <input type="text" id="emailAssunto" value="Boletim de Frequência - Gestão de Funcionários Anadia">
+    </div>
+    <div>
+      <label for="emailMensagem">MENSAGEM (opcional)</label>
+      <textarea id="emailMensagem" placeholder="Mensagem adicional..." style="width:100%;padding:13px;border-radius:10px;border:1px solid var(--line);background:#20364d;color:var(--ink);font-size:15px;font-family:inherit;resize:vertical;min-height:80px"></textarea>
+    </div>
+    <div style="background:#20364d;padding:12px;border-radius:10px">
+      <p class="note" style="margin:0 0 8px"><b>Formato do envio:</b></p>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:normal">
+        <input type="radio" name="emailFormato" value="resumo" checked style="width:auto"> Enviar <b>resumo em texto</b> (tabela formatada na mensagem)
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:normal;margin-top:6px">
+        <input type="radio" name="emailFormato" value="csv" style="width:auto"> Anexar <b>arquivo CSV</b> (planilha Excel)
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);font-weight:normal;margin-top:6px">
+        <input type="radio" name="emailFormato" value="backup" style="width:auto"> Anexar <b>backup JSON</b> (dados completos)
+      </label>
+    </div>
+  </div>
+  <div class="actions" style="margin-top:20px">
+    <button class="green" onclick="enviarEmail()">📤 Abrir Cliente de E-mail</button>
+    <button class="gray" onclick="fecharModal('modalEmail')">Cancelar</button>
+  </div>
+  <p class="note" style="margin-top:15px">
+    ⚠️ O envio será feito pelo <b>aplicativo de e-mail padrão</b> do seu computador/celular (Outlook, Gmail, etc.). 
+    Os arquivos CSV/JSON serão baixados automaticamente para você anexar manualmente.
+  </p>
+</div></div>
+
+<script>
+/* ============================================================
+   LOGOS EM BASE64
+   ============================================================ */
+const LOGO_ESQUERDA = "data:image/webp;base64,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";
+
+const LOGO_DIREITA = "data:image/webp;base64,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";
+
+const SENHA_PADRAO = "admin123";
+
+const defaultSchools = [
+  "CENTRO EDUCACIONAL DR ESTEVÃO DA ROCHA LIMA - 27055787",
+  "CENTRO MUNICIPAL DE EDUCACAO INFANTIL OZANA CAVALCANTE - 27230279",
+  "CENTRO MUNICIPAL DE EDUCACAO INFANTIL RITA BARROS DAMASO - 27230260",
+  "ESCOLA MUNICIPAL DE EDUCAÇÃO INFANTIL DR LUIZ FERREIRA DE SOUZA - 27055191",
+  "ESCOLA MUNICIPAL CICERO DA ROCHA SOBRINHO - 27041409",
+  "ESCOLA MUNICIPAL DE ENS FUND NOSSA SENHORA DA PIEDADE - 27048691",
+  "ESCOLA MUNICIPAL DE ENSINO FUNDAMENTAL IMACULADA CONCEICAO - 27219720",
+  "ESCOLA MUNICIPAL DR FRANCISCO MELLO - 27041417",
+  "ESCOLA MUNICIPAL DR GERALDO TENORIO SILVEIRA - 27041352",
+  "ESCOLA MUNICIPAL DR ULISSES BOTELHO - 27041514",
+  "ESCOLA MUNICIPAL ED INFANTIL GOV DIVALDO SURUAGY - 27041476",
+  "ESCOLA MUNICIPAL ED INFANTIL MARLENE PEDROSA - 27041549",
+  "ESCOLA MUNICIPAL JOSE TENORIO DE ALBUQUERQUE LINS - 27041522",
+  "ESCOLA MUNICIPAL LUIZA DE OLIVEIRA SURUAGY - 27041492",
+  "ESCOLA MUNICIPAL PE JACKSON DO NASCIMENTO - 27041360",
+  "ESCOLA MUNICIPAL PROFESSOR JOSE MEDEIROS - 27041387",
+  "SEMED"
+];
+
+const roles = ["PROFESSOR","PROFESSOR DE APOIO","DIRETOR","DIRETOR ADJUNTO","AGENTE ADMINISTRATIVO","VIGILANTE","MOTORISTA","COZINHEIRO","AUXILIAR DE SERVIÇOS GERAIS","COORDENADOR","CHEFE DE GABINETE","PROFISSIONAL DE APOIO"];
+const TIPO_LABEL = {JUSTIFICADA:"Justificada",NAO_JUSTIFICADA:"Não justificada",LICENCA_MEDICA:"Licença médica",LICENCA_MATERNIDADE:"Licença maternidade", FERIAS:"Férias", PERMUTA:"Permuta"};
+
+let isAdmin=false, escolaLogada=null;
+let schools = JSON.parse(localStorage.getItem("gf_schools") || "null") || defaultSchools.slice();
+let people  = JSON.parse(localStorage.getItem("gf_people")  || "[]");
+let faltas  = JSON.parse(localStorage.getItem("gf_faltas")  || "[]");
+let accesses= JSON.parse(localStorage.getItem("gf_accesses")|| "{}");
+let diretoras = JSON.parse(localStorage.getItem("gf_diretoras") || "{}");
+let secretario = JSON.parse(localStorage.getItem("gf_secretario") || '{"nome":"","cargo":"Secretário(a) de Educação"}'); 
+
+let faltaPessoa = null, editing = null;
+let chartVinculo, chartCargo, chartUnidade, chartFuncao, chartFaltas, chartTopFaltas;
+let adminSenhaHash = localStorage.getItem("gf_admin_hash") || null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const encodeId = s => btoa(unescape(encodeURIComponent(s))).replace(/=+$/,'');
+const newId = () => (crypto.randomUUID ? crypto.randomUUID() : 'id-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+
+async function sha256(text){
+  const buf = new TextEncoder().encode(text);
+  const h = await crypto.subtle.digest('SHA-256', buf);
+  return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+function fillSelect(id, items, first){
+  $(id).innerHTML = (first?`<option value="">${first}</option>`:"") + items.map(x=>`<option>${esc(x)}</option>`).join("");
+}
+
+function mascaraCPF(v){
+  v = v.replace(/\D/g,'').slice(0,11);
+  v = v.replace(/(\d{3})(\d)/,'$1.$2');
+  v = v.replace(/(\d{3})(\d)/,'$1.$2');
+  v = v.replace(/(\d{3})(\d{1,2})$/,'$1-$2');
+  return v;
+}
+function validaCPF(cpf){
+  cpf = cpf.replace(/\D/g,'');
+  if(cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+  let s=0;
+  for(let i=0;i<9;i++) s += +cpf[i]*(10-i);
+  let d1 = (s*10)%11; if(d1===10) d1=0;
+  if(d1 !== +cpf[9]) return false;
+  s=0;
+  for(let i=0;i<10;i++) s += +cpf[i]*(11-i);
+  let d2 = (s*10)%11; if(d2===10) d2=0;
+  return d2 === +cpf[10];
+}
+$("cpf").addEventListener("input", e => { e.target.value = mascaraCPF(e.target.value); });
+document.addEventListener("input", e => {
+  if(e.target.id === "matricula") e.target.value = e.target.value.replace(/\D/g, "");
+});
+
+function parseDataBR(s){
+  const m = String(s||"").match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  return m ? new Date(+m[3], +m[2]-1, +m[1]) : null;
+}
+function filtrarPorPeriodo(lista){
+  const de = parseDataBR($("periodoDe")?.value);
+  const ate = parseDataBR($("periodoAte")?.value);
+  if(!de && !ate) return lista;
+  return lista.filter(f=>{
+    const d = new Date(f.data + "T00:00:00");
+    if(de && d < de) return false;
+    if(ate && d > ate) return false;
+    return true;
+  });
+}
+function faltasDe(p){
+  const todas = faltas.filter(f => f.pessoaId ? f.pessoaId===p.id : (f.cpf===p.cpf && f.nome===p.nome));
+  return filtrarPorPeriodo(todas);
+}
+
+async function fazerLogin(){
+  const user = $("loginUser").value.trim();
+  const pass = $("loginPass").value;
+
+  if(user === "admin"){
+    const hash = await sha256(pass);
+    if(adminSenhaHash){
+      if(hash === adminSenhaHash){ isAdmin=true; escolaLogada=null; entrarNoSistema(); return; }
+      alert("Senha incorreta."); return;
+    } else {
+      if(pass === SENHA_PADRAO){
+        adminSenhaHash = await sha256(SENHA_PADRAO);
+        localStorage.setItem("gf_admin_hash", adminSenhaHash);
+        isAdmin=true; escolaLogada=null; entrarNoSistema(); return;
+      }
+      alert("Senha incorreta."); return;
+    }
+  }
+
+  for(let escola in accesses){
+    if(accesses[escola].user === user){
+      const h = await sha256(pass);
+      if(accesses[escola].passHash === h || accesses[escola].pass === pass){
+        if(accesses[escola].active){ isAdmin=false; escolaLogada=escola; entrarNoSistema(); return; }
+        alert("Acesso bloqueado pelo administrador."); return;
+      }
+      alert("Senha incorreta."); return;
+    }
+  }
+  alert("Usuário não encontrado.");
+}
+
+function entrarNoSistema(){
+  $("loginScreen").style.display = "none";
+  $("appMain").style.display = "block";
+  $("btnSair").style.display = "block";
+  $("btnAlterarSenha").style.display = isAdmin ? "block" : "none";
+  $("loginUser").value = ""; $("loginPass").value = "";
+  init();
+}
+
+function sairSistema(){
+  isAdmin=false; escolaLogada=null;
+  $("loginScreen").style.display = "flex";
+  $("appMain").style.display = "none";
+  $("btnSair").style.display = "none";
+  $("btnAlterarSenha").style.display = "none";
+}
+
+function abrirModalSenha(){ $("senhaAtual").value=""; $("novaSenha").value=""; $("confirmaSenha").value=""; $("modalSenha").classList.add("open"); }
+function fecharModalSenha(){ $("modalSenha").classList.remove("open"); }
+async function salvarNovaSenha(){
+  const atual = $("senhaAtual").value, nova = $("novaSenha").value, conf = $("confirmaSenha").value;
+  const hAtual = await sha256(atual);
+  if(hAtual !== adminSenhaHash){ alert("Senha atual incorreta."); return; }
+  if(!nova || nova.length<4){ alert("Nova senha precisa ter ao menos 4 caracteres."); return; }
+  if(nova !== conf){ alert("Confirmação não confere."); return; }
+  adminSenhaHash = await sha256(nova);
+  localStorage.setItem("gf_admin_hash", adminSenhaHash);
+  alert("Senha alterada com sucesso!");
+  fecharModalSenha();
+}
+
+function init(){
+  fillSelect("escola", schools, "Selecione a escola / unidade");
+  fillSelect("cargo", roles, "Selecione o cargo");
+  fillSelect("fEscola", schools, "Todas as escolas / unidades");
+  fillSelect("fCargo", roles, "Todos os cargos");
+  $("schoolEditor").innerHTML = schools.map((s,i)=>`<div><label>UNIDADE ${i+1}</label><input data-school="${i}" value="${esc(s)}"></div>`).join("");
+  aplicarPermissoes();
+  render();
+  renderAccessControl();
+  renderDiretoras();
+}
+
+function aplicarPermissoes(){
+  if(isAdmin){
+    $("subtituloHeader").textContent = "Painel do Administrador — Acesso Total";
+    $("chartsPanel").style.display = "block";
+    $("adminPanelAcesso").style.display = "block";
+    $("adminPanelEscolas").style.display = "block";
+    $("adminPanelAssinatura").style.display = "block";
+    $("fEscola").style.display = "block";
+    $("btnBackup").style.display = "block";
+    $("btnEnviarSemed").style.display = "block";
+    $("lblRestore").style.display = "flex";
+    $("escola").disabled = false;
+  } else {
+    $("subtituloHeader").textContent = "Unidade: " + escolaLogada;
+    $("chartsPanel").style.display = "none";
+    $("adminPanelAcesso").style.display = "none";
+    $("adminPanelEscolas").style.display = "none";
+    $("adminPanelAssinatura").style.display = "none";
+    $("fEscola").style.display = "none";
+    $("btnBackup").style.display = "block";
+    $("btnEnviarSemed").style.display = "block";
+    $("lblRestore").style.display = "flex";
+    $("escola").value = escolaLogada;
+    $("escola").disabled = true;
+    $("fEscola").value = escolaLogada;
+  }
+}
+
+function persist(){
+  localStorage.setItem("gf_people", JSON.stringify(people));
+  localStorage.setItem("gf_schools", JSON.stringify(schools));
+  localStorage.setItem("gf_faltas", JSON.stringify(faltas));
+  localStorage.setItem("gf_accesses", JSON.stringify(accesses));
+  localStorage.setItem("gf_diretoras", JSON.stringify(diretoras));
+  localStorage.setItem("gf_secretario", JSON.stringify(secretario));
+}
+
+function renderAccessControl(){
+  if(!isAdmin) return;
+  $("accessRows").innerHTML = schools.map(escola=>{
+    const acc = accesses[escola] || {user:"",active:false};
+    const id = encodeId(escola);
+    const escolaB64 = btoa(unescape(encodeURIComponent(escola)));
+    return `<tr>
+      <td>${esc(escola)}</td>
+      <td><input type="text" id="user_${id}" value="${esc(acc.user)}" placeholder="Ex: escola01" style="padding:6px;font-size:12px"></td>
+      <td><input type="text" id="pass_${id}" placeholder="${acc.passHash?'••••• (deixe vazio p/ manter)':'Senha'}" style="padding:6px;font-size:12px"></td>
+      <td style="text-align:center"><input type="checkbox" id="active_${id}" ${acc.active?'checked':''} style="width:20px;height:20px"></td>
+      <td style="text-align:center"><button class="mini green" onclick="salvarAcesso(decodeURIComponent(escape(atob('${escolaB64}'))))">Salvar</button></td>
+    </tr>`;
+  }).join("");
+}
+
+async function salvarAcesso(escola){
+  const id = encodeId(escola);
+  const user = $("user_"+id).value.trim();
+  const passRaw = $("pass_"+id).value;
+  const active = $("active_"+id).checked;
+
+  const anterior = accesses[escola] || {};
+  const passHash = passRaw ? await sha256(passRaw) : anterior.passHash;
+
+  if(active && (!user || !passHash)){ alert("Para ativar, preencha usuário e senha."); return; }
+  accesses[escola] = { user, passHash, active };
+  persist();
+  alert("Acesso de " + escola + " atualizado!");
+  renderAccessControl();
+}
+
+function renderDiretoras(){
+  if(!isAdmin) return;
+  
+  $("nomeSecretario").value = secretario.nome || "";
+  $("cargoSecretario").value = secretario.cargo || "Secretário(a) de Educação";
+
+  $("diretorasRows").innerHTML = schools.map(escola => {
+    const d = diretoras[escola] || { nome: "", cargo: "Diretora" };
+    const id = encodeId(escola);
+    return `<tr>
+      <td>${esc(escola)}</td>
+      <td><input type="text" id="dirNome_${id}" value="${esc(d.nome)}" placeholder="Ex.: MARIA JOSÉ DA SILVA" style="padding:8px;font-size:13px"></td>
+      <td><input type="text" id="dirCargo_${id}" value="${esc(d.cargo || "Diretora")}" placeholder="Diretora" style="padding:8px;font-size:13px"></td>
+    </tr>`;
+  }).join("");
+}
+
+function salvarDiretoras(){
+  secretario = {
+    nome: $("nomeSecretario").value.trim(),
+    cargo: $("cargoSecretario").value.trim() || "Secretário(a) de Educação"
+  };
+  localStorage.setItem("gf_secretario", JSON.stringify(secretario));
+
+  schools.forEach(escola => {
+    const id = encodeId(escola);
+    const nome = ($("dirNome_"+id)?.value || "").trim();
+    const cargo = ($("dirCargo_"+id)?.value || "").trim() || "Diretora";
+    if(nome){
+      diretoras[escola] = { nome, cargo };
+    } else {
+      delete diretoras[escola];
+    }
+  });
+  
+  localStorage.setItem("gf_diretoras", JSON.stringify(diretoras));
+  alert("Assinaturas salvas com sucesso!");
+  renderDiretoras();
+}
+
+function getDiretoraDe(escola){
+  return diretoras[escola] || { nome: "", cargo: "Diretor(a)" };
+}
+
+function resetForm(){
+  editing = null;
+  $("form").reset();
+  $("formTitle").textContent = "Cadastrar funcionário";
+  $("saveBtn").textContent = "+ Adicionar à lista";
+  if(!isAdmin) $("escola").value = escolaLogada;
+}
+
+$("form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const cpf = $("cpf").value.trim();
+  if(!validaCPF(cpf)){ alert("CPF inválido. Verifique os números."); return; }
+
+  const matricula = $("matricula").value.trim();
+  if(!/^\d+$/.test(matricula)){ alert("Matrícula deve conter apenas números."); return; }
+
+  const base = {
+    escola: $("escola").value,
+    matricula,
+    nome: $("nome").value.trim(),
+    cpf,
+    cargo: $("cargo").value,
+    funcao: $("funcao").value.trim(),
+    vinculo: $("vinculo").value,
+    carga: $("carga").value.trim()
+  };
+  if(!base.nome||!base.escola||!base.cargo||!base.funcao||!base.carga) return;
+
+  const dupMat = people.find((p,i)=>p.matricula===matricula && p.escola===base.escola && i!==editing);
+  if(dupMat){ alert("Já existe um funcionário com esta matrícula nesta unidade."); return; }
+
+  const dupCpf = people.find((p,i)=>p.cpf===cpf && p.escola===base.escola && i!==editing);
+  if(dupCpf){ alert("Já existe um funcionário com este CPF nesta unidade."); return; }
+
+  if(editing!==null){
+    people[editing] = { ...people[editing], ...base };
+  } else {
+    people.push({ id: newId(), ...base });
+  }
+  persist(); resetForm(); init();
+});
+
+function edit(i){
+  const p = people[i]; editing = i;
+  ["escola","matricula","nome","cpf","cargo","funcao","vinculo","carga"].forEach(k=>$(k).value = p[k] || "");
+  $("formTitle").textContent = "Editar funcionário";
+  $("saveBtn").textContent = "Salvar alterações";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function del(i){
+  if(!confirm("Excluir este cadastro? As faltas também serão removidas.")) return;
+  const p = people[i];
+  people.splice(i,1);
+  faltas = faltas.filter(f => !(f.pessoaId ? f.pessoaId===p.id : (f.cpf===p.cpf && f.nome===p.nome)));
+  persist(); render();
+}
+
+function render(){
+  const q = $("busca").value.toLocaleLowerCase("pt-BR");
+  const es = isAdmin ? $("fEscola").value : escolaLogada;
+  const vi = $("fVinculo").value, ca = $("fCargo").value;
+  const fFalta = $("fFalta").value;
+
+  let arr = people.map((p,i)=>({...p,_i:i})).filter(p=>
+    (!q || [p.escola,p.matricula,p.nome,p.cpf,p.cargo,p.funcao].join(" ").toLocaleLowerCase("pt-BR").includes(q))
+    && (!es || p.escola===es)
+    && (!vi || p.vinculo===vi)
+    && (!ca || p.cargo===ca)
+  );
+
+  if(fFalta){
+    arr = arr.filter(p => faltasDe(p).some(f => f.tipo === fFalta));
+  }
+
+  $("rows").innerHTML = arr.map((p,n)=>{
+    const fs = faltasDe(p);
+    const cJ = fs.filter(f=>f.tipo==="JUSTIFICADA").length;
+    const cN = fs.filter(f=>f.tipo==="NAO_JUSTIFICADA").length;
+    const cL = fs.filter(f=>f.tipo==="LICENCA_MEDICA").length;
+    const cM = fs.filter(f=>f.tipo==="LICENCA_MATERNIDADE").length;
+    const cF = fs.filter(f=>f.tipo==="FERIAS").length;
+    const cP = fs.filter(f=>f.tipo==="PERMUTA").length;
+    return `<tr>
+      <td>${n+1}</td>
+      <td>${esc(p.escola)}</td>
+      <td>${esc(p.matricula||"")}</td>
+      <td>${esc(p.nome)}</td>
+      <td>${esc(p.cpf||"")}</td>
+      <td>${esc(p.cargo)}</td>
+      <td>${esc(p.funcao)}</td>
+      <td>${esc(p.vinculo)}</td>
+      <td class="num" style="font-weight:normal;font-size:14px;color:#c7d8e7">${esc(p.carga)}</td>
+      <td class="num j">${cJ}</td>
+      <td class="num n">${cN}</td>
+      <td class="num l">${cL}</td>
+      <td class="num m">${cM}</td>
+      <td class="num f">${cF}</td>
+      <td class="num p">${cP}</td>
+      <td class="no-print">
+        <div class="action-buttons">
+          <button class="mini orange" onclick="abrirFaltas(${p._i})" title="Registrar Falta">➕</button>
+          <button class="mini" onclick="abrirFaltas(${p._i})" title="Ver Faltas">👁️</button>
+          <button class="mini gray" onclick="edit(${p._i})" title="Editar Cadastro">✏️</button>
+          <button class="mini danger" onclick="del(${p._i})" title="Excluir Cadastro">🗑️</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join("");
+
+  $("empty").style.display = arr.length ? "none" : "block";
+  $("total").textContent = arr.length;
+  $("efetivos").textContent = arr.filter(p=>p.vinculo==="EFETIVO").length;
+  $("contratados").textContent = arr.filter(p=>p.vinculo==="CONTRATADO").length;
+  $("comissionados").textContent = arr.filter(p=>p.vinculo==="COMISSIONADO").length;
+
+  if(window.Chart && isAdmin) atualizarGraficos();
+}
+
+function saveSchools(){
+  const vals = [...document.querySelectorAll("[data-school]")].map(x=>x.value.trim());
+  if(vals.some(x=>!x)){ alert("Preencha todos os nomes."); return; }
+  if(new Set(vals).size !== vals.length){ alert("Os nomes precisam ser diferentes."); return; }
+  schools = vals; persist(); init(); alert("Nomes salvos.");
+}
+function resetSchools(){
+  if(!confirm("Restaurar lista padrão? Logins existentes podem quebrar.")) return;
+  schools = defaultSchools.slice(); persist(); init(); alert("Lista restaurada.");
+}
+
+function abrirFaltas(i){
+  faltaPessoa = i;
+  $("faltaData").value = new Date().toISOString().slice(0,10);
+  $("faltaTipo").value = "JUSTIFICADA";
+  $("faltaObs").value = "";
+  atualizarModalFaltas();
+  $("modalFalta").classList.add("open");
+}
+function fecharFaltas(){ $("modalFalta").classList.remove("open"); faltaPessoa=null; }
+
+function atualizarModalFaltas(){
+  if(faltaPessoa===null) return;
+  const p = people[faltaPessoa];
+  $("modalFaltaTitle").textContent = "Faltas de " + p.nome;
+  $("modalFaltaInfo").textContent = p.escola + " • " + p.cargo + " • " + p.vinculo;
+  const fs = faltasDe(p).slice().sort((a,b)=>b.data.localeCompare(a.data));
+  $("faltasLista").innerHTML = fs.length
+    ? fs.map(f=>{
+        const idx = faltas.indexOf(f);
+        return `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)">
+          <div><b>${esc(f.data)}</b> — ${TIPO_LABEL[f.tipo]}${f.obs?`<div style="font-size:12px">${esc(f.obs)}</div>`:""}</div>
+          <button class="mini danger" onclick="excluirFalta(${idx})">Excluir</button>
+        </div>`;
+      }).join("")
+    : "Nenhuma falta registrada no período.";
+}
+function salvarFalta(){
+  if(faltaPessoa===null) return;
+  const p = people[faltaPessoa];
+  const data = $("faltaData").value;
+  if(!data){ alert("Informe a data."); return; }
+  faltas.push({ pessoaId: p.id, cpf: p.cpf, nome: p.nome, escola: p.escola, data, tipo: $("faltaTipo").value, obs: $("faltaObs").value.trim() });
+  persist(); atualizarModalFaltas(); render();
+}
+function excluirFalta(idx){
+  if(!confirm("Excluir esta falta?")) return;
+  faltas.splice(idx,1); persist(); atualizarModalFaltas(); render();
+}
+
+function atualizarGraficos(){
+  if(!window.Chart || !isAdmin) return;
+  Chart.defaults.color = '#a9bbcd';
+  Chart.defaults.borderColor = '#2a4560';
+
+  const cV = {EFETIVO:0, CONTRATADO:0, COMISSIONADO:0};
+  people.forEach(p=>{ if(cV[p.vinculo]!==undefined) cV[p.vinculo]++; });
+  if(!chartVinculo){
+    chartVinculo = new Chart(document.getElementById('chartVinculo'), {
+      type:'doughnut',
+      data:{labels:Object.keys(cV),datasets:[{data:Object.values(cV),backgroundColor:['#2e7d4f','#b8860b','#6a4c93']}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}
+    });
+  } else { chartVinculo.data.datasets[0].data = Object.values(cV); chartVinculo.update(); }
+
+  const cC = {};
+  people.forEach(p=>{ cC[p.cargo] = (cC[p.cargo]||0)+1; });
+  const arrC = Object.entries(cC).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(!chartCargo){
+    chartCargo = new Chart(document.getElementById('chartCargo'), {
+      type:'bar',
+      data:{labels:arrC.map(x=>x[0]),datasets:[{label:'Qtd',data:arrC.map(x=>x[1]),backgroundColor:'#2e6fa5'}]},
+      options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}}}
+    });
+  } else { chartCargo.data.labels=arrC.map(x=>x[0]); chartCargo.data.datasets[0].data=arrC.map(x=>x[1]); chartCargo.update(); }
+
+  const cU = {};
+  people.forEach(p=>{ cU[p.escola] = (cU[p.escola]||0)+1; });
+  const arrU = Object.entries(cU).sort((a,b)=>b[1]-a[1]);
+  if(!chartUnidade){
+    chartUnidade = new Chart(document.getElementById('chartUnidade'), {
+      type:'bar',
+      data:{labels:arrU.map(x=>x[0].substring(0,15)+'...'),datasets:[{label:'Qtd',data:arrU.map(x=>x[1]),backgroundColor:'#f39a21'}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+    });
+  } else { chartUnidade.data.labels=arrU.map(x=>x[0].substring(0,15)+'...'); chartUnidade.data.datasets[0].data=arrU.map(x=>x[1]); chartUnidade.update(); }
+
+  const cF = {};
+  people.forEach(p=>{ cF[p.funcao] = (cF[p.funcao]||0)+1; });
+  const arrF = Object.entries(cF).sort((a,b)=>b[1]-a[1]);
+  if(!chartFuncao){
+    chartFuncao = new Chart(document.getElementById('chartFuncao'), {
+      type:'bar',
+      data:{labels:arrF.map(x=>x[0]),datasets:[{label:'Qtd',data:arrF.map(x=>x[1]),backgroundColor:'#2e7d4f'}]},
+      options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}}}
+    });
+  } else { chartFuncao.data.labels=arrF.map(x=>x[0]); chartFuncao.data.datasets[0].data=arrF.map(x=>x[1]); chartFuncao.update(); }
+
+  const es = isAdmin ? $("fEscola").value : escolaLogada;
+  const faltasFiltradas = faltas.filter(f => !es || f.escola === es);
+  const filtradasPeriodo = filtrarPorPeriodo(faltasFiltradas);
+  const tipos = ["JUSTIFICADA","NAO_JUSTIFICADA","LICENCA_MEDICA","LICENCA_MATERNIDADE","FERIAS","PERMUTA"];
+  const labelsTipo = ["Justificada","Não Justificada","Lic. Médica","Lic. Maternidade","Férias","Permuta"];
+  const valoresTipo = tipos.map(t => filtradasPeriodo.filter(f => f.tipo === t).length);
+  const coresTipo = ['#7ee2a8','#ff9b9b','#9bc4ff','#e91e63','#f39a21','#c39bd3'];
+
+  if(!chartFaltas){
+    chartFaltas = new Chart(document.getElementById('chartFaltas'), {
+      type:'bar',
+      data:{labels:labelsTipo,datasets:[{label:'Quantidade',data:valoresTipo,backgroundColor:coresTipo}]},
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}
+    });
+  } else {
+    chartFaltas.data.datasets[0].data = valoresTipo;
+    chartFaltas.update();
+  }
+
+  const arrFaltasPorPessoa = people
+    .filter(p => (!es || p.escola === es))
+    .map(p => ({ nome: p.nome, total: faltasDe(p).length }))
+    .filter(x => x.total > 0)
+    .sort((a,b)=>b.total - a.total)
+    .slice(0,10);
+
+  const labelsTop = arrFaltasPorPessoa.map(x => x.nome.length > 20 ? x.nome.substring(0,20)+'...' : x.nome);
+  const dataTop = arrFaltasPorPessoa.map(x => x.total);
+
+  if(!chartTopFaltas){
+    chartTopFaltas = new Chart(document.getElementById('chartTopFaltas'), {
+      type:'bar',
+      data:{labels:labelsTop,datasets:[{label:'Faltas',data:dataTop,backgroundColor:'#c0392b'}]},
+      options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}}}
+    });
+  } else {
+    chartTopFaltas.data.labels = labelsTop;
+    chartTopFaltas.data.datasets[0].data = dataTop;
+    chartTopFaltas.update();
+  }
+}
+
+function imprimirBoletim(){
+  document.body.classList.add('print-boletim');
+  document.body.classList.remove('print-geral');
+  montarImpressao();
+  setTimeout(()=>window.print(), 100);
+}
+function imprimirListaGeral(){
+  document.body.classList.add('print-geral');
+  document.body.classList.remove('print-boletim');
+  montarImpressaoGeral();
+  setTimeout(()=>window.print(), 100);
+}
+
+function baseFiltrada(){
+  const q = $("busca").value.toLocaleLowerCase("pt-BR");
+  const es = isAdmin ? $("fEscola").value : escolaLogada;
+  const vi = $("fVinculo").value, ca = $("fCargo").value;
+  const fFalta = $("fFalta").value;
+
+  let base = people.filter(p=>
+    (!q || [p.escola,p.matricula,p.nome,p.cpf,p.cargo,p.funcao].join(" ").toLocaleLowerCase("pt-BR").includes(q))
+    && (!es || p.escola===es) && (!vi || p.vinculo===vi) && (!ca || p.cargo===ca)
+  );
+  if(fFalta){
+    base = base.filter(p => faltasDe(p).some(f => f.tipo === fFalta));
+  }
+  return base;
+}
+
+function montarImpressao(){
+  const de = $("periodoDe").value.trim(), ate = $("periodoAte").value.trim();
+  const periodo = (de||ate)
+    ? `Período de ${de||"______"} a ${ate||"______"}`
+    : "Período de ______/______/________ a ______/______/________";
+
+  const base = baseFiltrada();
+  const grupos = {};
+  base.forEach(p=>{ (grupos[p.escola] = grupos[p.escola] || []).push(p); });
+
+  const cabecalho = `
+    <div class="pr-header">
+      <img src="${LOGO_ESQUERDA}" class="brasao-anadia" alt="Brasão">
+      <div class="pr-header-text">
+        <div class="pr-estado">Estado de Alagoas</div>
+        <div class="pr-pref">Prefeitura Municipal de Anadia</div>
+        <div class="pr-sec">Secretaria Municipal de Educação</div>
+        <div class="pr-titulo">Boletim Mensal de Frequência dos Funcionários</div>
+        <div class="pr-periodo">${periodo}</div>
+      </div>
+      <img src="${LOGO_DIREITA}" class="logo-prefeitura" alt="Prefeitura">
+    </div>`;
+
+  let html = cabecalho;
+  if(Object.keys(grupos).length===0){
+    html += `<p style="text-align:center;font-size:12px;margin-top:20px">Nenhum funcionário com os filtros atuais.</p>`;
+  } else {
+    Object.keys(grupos).sort().forEach((u,idx)=>{
+      if(idx>0) html += `<div class="pr-quebra"></div>`;
+      html += `<div class="pr-unidade">${esc(u)}</div>`;
+      html += tabelaImpressaoBoletim(grupos[u]);
+
+      const dir = getDiretoraDe(u);
+      html += `
+        <div class="pr-assinaturas-container">
+          <div class="pr-assinatura">
+            <div class="linha">${dir.nome ? esc(dir.nome) : "&nbsp;"}</div>
+            <div class="cargo">${esc(dir.cargo || "Diretor(a)")}</div>
+          </div>
+          <div class="pr-assinatura">
+            <div class="linha">${secretario.nome ? esc(secretario.nome) : "&nbsp;"}</div>
+            <div class="cargo">${esc(secretario.cargo)}</div>
+          </div>
+        </div>`;
+    });
+  }
+  $("printArea").innerHTML = html;
+}
+
+function montarImpressaoGeral(){
+  const base = baseFiltrada();
+  let html = `<div class="pr-header" style="border:none;margin-bottom:5px"><div class="pr-titulo">Lista Geral de Funcionários</div></div>`;
+  html += base.length ? tabelaImpressaoGeral(base) : `<p style="text-align:center;font-size:12px">Nenhum funcionário com os filtros atuais.</p>`;
+  $("printArea").innerHTML = html;
+}
+
+function tabelaImpressaoBoletim(lista){
+  const arr = lista.slice().sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  let temL = false, temM = false, temF = false, temP = false;
+  const calculados = arr.map(p => {
+    const fs = faltasDe(p);
+    const cJ = fs.filter(f=>f.tipo==="JUSTIFICADA").length;
+    const cN = fs.filter(f=>f.tipo==="NAO_JUSTIFICADA").length;
+    const cL = fs.filter(f=>f.tipo==="LICENCA_MEDICA").length;
+    const cM = fs.filter(f=>f.tipo==="LICENCA_MATERNIDADE").length;
+    const cF = fs.filter(f=>f.tipo==="FERIAS").length;
+    const cP = fs.filter(f=>f.tipo==="PERMUTA").length;
+    if(cL>0) temL = true;
+    if(cM>0) temM = true;
+    if(cF>0) temF = true;
+    if(cP>0) temP = true;
+    return {p,cJ,cN,cL,cM,cF,cP};
+  });
+
+  const linhas = calculados.map((x,i)=>`<tr>
+    <td class="c">${i+1}</td>
+    <td class="c">${esc(x.p.matricula||"")}</td>
+    <td class="nome">${esc(x.p.nome)}</td>
+    <td>${esc(x.p.cargo)}</td>
+    <td>${esc(x.p.funcao)}</td>
+    <td class="c">${esc(x.p.vinculo)}</td>
+    <td class="c">${esc(x.p.carga)}</td>
+    <td class="c num">${x.cJ}</td>
+    <td class="c num">${x.cN}</td>
+    ${temL?`<td class="c num">${x.cL}</td>`:""}
+    ${temM?`<td class="c num">${x.cM}</td>`:""}
+    ${temF?`<td class="c num">${x.cF}</td>`:""}
+    ${temP?`<td class="c num">${x.cP}</td>`:""}
+  </tr>`).join("");
+
+  const colsFixas = 77;
+  const colsDinamicas = (temL?1:0) + (temM?1:0) + (temF?1:0) + (temP?1:0);
+  const largExtra = colsDinamicas > 0 ? Math.floor((100 - colsFixas) / colsDinamicas) : 0;
+
+  return `<table><thead><tr>
+    <th style="width:3%">Nº</th>
+    <th style="width:5%">Matrícula</th>
+    <th style="width:26%">Nome</th>
+    <th style="width:7%">Cargo</th>
+    <th style="width:7%">Função</th>
+    <th style="width:6%">Vínculo</th>
+    <th style="width:4%">Carga</th>
+    <th style="width:9%">Faltas Justificadas</th>
+    <th style="width:10%">Faltas Não Justificadas</th>
+    ${temL?`<th style="width:${largExtra}%">Licença Médica</th>`:""}
+    ${temM?`<th style="width:${largExtra}%">Licença Maternidade</th>`:""}
+    ${temF?`<th style="width:${largExtra}%">Férias</th>`:""}
+    ${temP?`<th style="width:${largExtra}%">Permuta</th>`:""}
+  </tr></thead><tbody>${linhas}</tbody></table>`;
+}
+
+function tabelaImpressaoGeral(lista){
+  const arr = lista.slice().sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR"));
+  let temL = false, temM = false, temF = false, temP = false;
+  const calculados = arr.map(p => {
+    const fs = faltasDe(p);
+    const cJ = fs.filter(f=>f.tipo==="JUSTIFICADA").length;
+    const cN = fs.filter(f=>f.tipo==="NAO_JUSTIFICADA").length;
+    const cL = fs.filter(f=>f.tipo==="LICENCA_MEDICA").length;
+    const cM = fs.filter(f=>f.tipo==="LICENCA_MATERNIDADE").length;
+    const cF = fs.filter(f=>f.tipo==="FERIAS").length;
+    const cP = fs.filter(f=>f.tipo==="PERMUTA").length;
+    if(cL>0) temL = true;
+    if(cM>0) temM = true;
+    if(cF>0) temF = true;
+    if(cP>0) temP = true;
+    return {p,cJ,cN,cL,cM,cF,cP};
+  });
+
+  const linhas = calculados.map((x,i)=>`<tr>
+    <td class="c">${i+1}</td>
+    <td>${esc(x.p.escola)}</td>
+    <td class="c">${esc(x.p.matricula||"")}</td>
+    <td class="nome">${esc(x.p.nome)}</td>
+    <td>${esc(x.p.cargo)}</td>
+    <td>${esc(x.p.funcao)}</td>
+    <td class="c">${esc(x.p.vinculo)}</td>
+    <td class="c">${esc(x.p.carga)}</td>
+    <td class="c num">${x.cJ}</td>
+    <td class="c num">${x.cN}</td>
+    ${temL?`<td class="c num">${x.cL}</td>`:""}
+    ${temM?`<td class="c num">${x.cM}</td>`:""}
+    ${temF?`<td class="c num">${x.cF}</td>`:""}
+    ${temP?`<td class="c num">${x.cP}</td>`:""}
+  </tr>`).join("");
+
+  const colsFixas = 80;
+  const colsDinamicas = (temL?1:0) + (temM?1:0) + (temF?1:0) + (temP?1:0);
+  const largExtra = colsDinamicas > 0 ? Math.floor((100 - colsFixas) / colsDinamicas) : 0;
+
+  return `<table><thead><tr>
+    <th style="width:2%">Nº</th>
+    <th style="width:10%">Escola</th>
+    <th style="width:4%">Matrícula</th>
+    <th style="width:22%">Nome</th>
+    <th style="width:7%">Cargo</th>
+    <th style="width:7%">Função</th>
+    <th style="width:5%">Vínculo</th>
+    <th style="width:4%">Carga</th>
+    <th style="width:9%">Faltas Justificadas</th>
+    <th style="width:10%">Faltas Não Justificadas</th>
+    ${temL?`<th style="width:${largExtra}%">Licença Médica</th>`:""}
+    ${temM?`<th style="width:${largExtra}%">Licença Maternidade</th>`:""}
+    ${temF?`<th style="width:${largExtra}%">Férias</th>`:""}
+    ${temP?`<th style="width:${largExtra}%">Permuta</th>`:""}
+  </tr></thead><tbody>${linhas}</tbody></table>`;
+}
+
+function exportCSV(){
+  const cols = ["Nº","ESCOLA / UNIDADE","MATRÍCULA","NOME COMPLETO","CPF","CARGO","FUNÇÃO / ATUAÇÃO","VÍNCULO","CARGA HORÁRIA","FALTAS JUSTIFICADAS","FALTAS NÃO JUSTIFICADAS","LICENÇAS MÉDICAS","LICENÇAS MATERNIDADE","FÉRIAS","PERMUTAS"];
+  const base = baseFiltrada();
+  const lines = [cols, ...base.map((p,i)=>{
+    const fs = faltasDe(p);
+    return [i+1,p.escola,p.matricula||"",p.nome,p.cpf||"",p.cargo,p.funcao,p.vinculo,p.carga,
+      fs.filter(f=>f.tipo==="JUSTIFICADA").length,
+      fs.filter(f=>f.tipo==="NAO_JUSTIFICADA").length,
+      fs.filter(f=>f.tipo==="LICENCA_MEDICA").length,
+      fs.filter(f=>f.tipo==="LICENCA_MATERNIDADE").length,
+      fs.filter(f=>f.tipo==="FERIAS").length,
+      fs.filter(f=>f.tipo==="PERMUTA").length];
+  })];
+  const csv = "\uFEFF" + lines.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  download(new Blob([csv],{type:"text/csv;charset=utf-8"}), "funcionarios_anadia.csv");
+}
+
+function backup(){
+  const agora = new Date();
+  const dataStr = agora.toISOString().slice(0,10);
+  const horaStr = agora.toTimeString().slice(0,5).replace(":","h");
+  let identif = isAdmin ? "SEMED_ADMIN" : escolaLogada.replace(/[^\w]/g, "_").substring(0,40);
+  const dados = { versao: 4, tipo: isAdmin ? "admin" : "unidade", unidade: isAdmin ? null : escolaLogada,
+    data_backup: agora.toISOString(), schools, people, faltas, accesses, adminSenhaHash, diretoras, secretario };
+  const nomeArquivo = `backup_${identif}_${dataStr}_${horaStr}.json`;
+  download(new Blob([JSON.stringify(dados,null,2)],{type:"application/json"}), nomeArquivo);
+  if(!isAdmin){
+    alert("✅ Cópia de segurança gerada!\n\n📁 Arquivo: " + nomeArquivo + "\n\nRecomendamos guardar em local seguro.");
+  }
+}
+
+function baixarCopiaParaEnvio(){
+  if(!escolaLogada && !isAdmin){ alert("Faça login como unidade para gerar a cópia."); return; }
+  const agora = new Date();
+  const dataStr = agora.toISOString().slice(0,10);
+  let minhaEscola, meusFuncionarios, meusFuncIds, minhasFaltas;
+  if(isAdmin){
+    minhaEscola = "TODAS_AS_UNIDADES";
+    meusFuncionarios = people;
+    meusFuncIds = people.map(p => p.id);
+    minhasFaltas = faltas;
+  } else {
+    minhaEscola = escolaLogada;
+    meusFuncionarios = people.filter(p => p.escola === minhaEscola);
+    meusFuncIds = meusFuncionarios.map(p => p.id);
+    minhasFaltas = faltas.filter(f => meusFuncIds.includes(f.pessoaId));
+  }
+  const dados = { versao: 4, tipo: "unidade-para-semed", unidade: minhaEscola, data_backup: agora.toISOString(),
+    total_funcionarios: meusFuncionarios.length, total_faltas: minhasFaltas.length, funcionarios: meusFuncionarios, faltas: minhasFaltas };
+  const nomeArquivo = `ENVIO_SEMED_${minhaEscola.replace(/[^\w]/g, "_").substring(0,40)}_${dataStr}.json`;
+  download(new Blob([JSON.stringify(dados,null,2)],{type:"application/json"}), nomeArquivo);
+  alert("📤 Cópia para envio à SEMED gerada!\n\n🏫 Unidade: " + minhaEscola + "\n👥 Funcionários: " + meusFuncionarios.length + "\n📋 Faltas: " + minhasFaltas.length + "\n\n📁 Arquivo: " + nomeArquivo);
+}
+
+async function restore(e){
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = async ()=>{
+    try{
+      const d = JSON.parse(r.result);
+      const isEnvioSemed = d.tipo === "unidade-para-semed";
+      const isBackupCompleto = Array.isArray(d.people) && Array.isArray(d.schools);
+      if(!isEnvioSemed && !isBackupCompleto){ alert("Arquivo inválido."); e.target.value = ""; return; }
+
+      if(isBackupCompleto){
+        if(!confirm("Este é um BACKUP COMPLETO. Substituirá TODOS os dados atuais.\n\nDeseja continuar?")) { e.target.value = ""; return; }
+        people = d.people.map(p=>({ id: p.id || newId(), ...p }));
+        schools = d.schools;
+        faltas = Array.isArray(d.faltas) ? d.faltas.map(f=>({ ...f, pessoaId: f.pessoaId || (people.find(p=>p.cpf===f.cpf && p.nome===f.nome)||{}).id })) : [];
+        if(d.accesses) accesses = d.accesses;
+        if(d.diretoras) diretoras = d.diretoras;
+        if(d.secretario) secretario = d.secretario;
+        if(d.adminSenhaHash){ adminSenhaHash = d.adminSenhaHash; localStorage.setItem("gf_admin_hash", adminSenhaHash); }
+        persist(); init(); alert("✅ Backup completo restaurado!");
+        e.target.value = ""; return;
+      }
+
+      if(isEnvioSemed){
+        const unidade = d.unidade || "Unidade desconhecida";
+        const nFunc = (d.funcionarios || []).length;
+        const nFaltas = (d.faltas || []).length;
+        if(!confirm("📥 Receber dados de:\n\n🏫 " + unidade + "\n👥 Funcionários: " + nFunc + "\n📋 Faltas: " + nFaltas + "\n\nIsso substituirá os dados desta unidade.\n\nContinuar?")) { e.target.value = ""; return; }
+        const funcsNovos = d.funcionarios || [];
+        const faltasNovas = d.faltas || [];
+        const idsAntigos = people.filter(p=>p.escola===unidade).map(p=>p.id);
+        people = people.filter(p => p.escola !== unidade);
+        faltas = faltas.filter(f => !idsAntigos.includes(f.pessoaId));
+        funcsNovos.forEach(p => { people.push({ ...p, id: p.id || newId() }); });
+        faltasNovas.forEach(f => faltas.push(f));
+        persist(); init();
+        alert("✅ Dados de " + unidade + " importados!");
+        e.target.value = "";
+      }
+    }catch(err){ console.error(err); alert("Arquivo inválido ou corrompido."); e.target.value = ""; }
+  };
+  r.readAsText(f);
+}
+
+function download(blob, name){
+  const a = document.createElement("a"), u = URL.createObjectURL(blob);
+  a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
+}
+
+function abrirModalEmail(){
+  $("emailDest").value = "";
+  $("emailAssunto").value = "Boletim de Frequência - Gestão de Funcionários Anadia";
+  $("emailMensagem").value = "";
+  document.querySelector('input[name="emailFormato"][value="resumo"]').checked = true;
+  abrirModal("modalEmail");
+}
+
+function fecharModal(id){ $(id).classList.remove('open'); }
+function abrirModal(id){ $(id).classList.add('open'); }
+
+function gerarResumoTexto(){
+  const base = baseFiltrada();
+  const de = $("periodoDe").value.trim(), ate = $("periodoAte").value.trim();
+  const periodo = (de||ate) ? `Período: ${de||"____"} a ${ate||"____"}` : "Período: (não informado)";
+  const es = isAdmin ? $("fEscola").value : escolaLogada;
+
+  let texto = `BOLETIM DE FREQUÊNCIA — GESTÃO DE FUNCIONÁRIOS\n`;
+  texto += `Prefeitura Municipal de Anadia — Secretaria Municipal de Educação\n`;
+  texto += `${periodo}\n`;
+  if(es) texto += `Unidade: ${es}\n`;
+  texto += `Total de servidores: ${base.length}\n`;
+  texto += `\n${'='.repeat(60)}\n\n`;
+
+  const grupos = {};
+  base.forEach(p => { (grupos[p.escola] = grupos[p.escola] || []).push(p); });
+
+  Object.keys(grupos).sort().forEach(u => {
+    texto += `📌 ${u}\n`;
+    texto += '-'.repeat(60) + '\n';
+    const lista = grupos[u].sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+    lista.forEach((p, i) => {
+      const fs = faltasDe(p);
+      const cJ = fs.filter(f=>f.tipo==="JUSTIFICADA").length;
+      const cN = fs.filter(f=>f.tipo==="NAO_JUSTIFICADA").length;
+      const cL = fs.filter(f=>f.tipo==="LICENCA_MEDICA").length;
+      const cM = fs.filter(f=>f.tipo==="LICENCA_MATERNIDADE").length;
+      const cF = fs.filter(f=>f.tipo==="FERIAS").length;
+      const cP = fs.filter(f=>f.tipo==="PERMUTA").length;
+      texto += `${i+1}. ${p.nome} | Mat: ${p.matricula||'-'} | ${p.cargo} | ${p.vinculo}\n`;
+      texto += `   F.Just: ${cJ} | F.Não Just: ${cN} | Lic.Méd: ${cL} | Lic.Mat: ${cM} | Férias: ${cF} | Permuta: ${cP}\n`;
+    });
+    texto += '\n';
+  });
+  texto += `\n${'='.repeat(60)}\n`;
+  texto += `Emitido em ${new Date().toLocaleString('pt-BR')}\n`;
+  texto += `Desenvolvido por Wandrik Santos\n`;
+  return texto;
+}
+
+function enviarEmail(){
+  const dest = $("emailDest").value.trim();
+  if(!dest){ alert("Informe pelo menos um destinatário."); return; }
+  const assunto = $("emailAssunto").value.trim() || "Boletim de Frequência";
+  const formato = document.querySelector('input[name="emailFormato"]:checked').value;
+  const base = baseFiltrada();
+
+  if(base.length === 0){ alert("Não há funcionários com os filtros atuais para enviar."); return; }
+
+  let corpo = "";
+
+  if(formato === "resumo"){
+    corpo = gerarResumoTexto();
+    if($("emailMensagem").value.trim()){
+      corpo = $("emailMensagem").value.trim() + "\n\n" + corpo;
+    }
+    const mailto = `mailto:${encodeURIComponent(dest)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    window.location.href = mailto;
+    fecharModal("modalEmail");
+  }
+  else if(formato === "csv"){
+    exportCSV();
+    if($("emailMensagem").value.trim()){
+      corpo = $("emailMensagem").value.trim() + "\n\nO arquivo CSV foi baixado. Anexe-o ao e-mail antes de enviar.";
+    } else {
+      corpo = "Boletim de Frequência em anexo (planilha CSV).";
+    }
+    setTimeout(()=>{
+      const mailto = `mailto:${encodeURIComponent(dest)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+      window.location.href = mailto;
+      fecharModal("modalEmail");
+    }, 500);
+  }
+  else if(formato === "backup"){
+    backup();
+    if($("emailMensagem").value.trim()){
+      corpo = $("emailMensagem").value.trim() + "\n\nO arquivo JSON (backup) foi baixado. Anexe-o ao e-mail antes de enviar.";
+    } else {
+      corpo = "Backup completo em anexo (arquivo JSON).";
+    }
+    setTimeout(()=>{
+      const mailto = `mailto:${encodeURIComponent(dest)}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+      window.location.href = mailto;
+      fecharModal("modalEmail");
+    }, 500);
+  }
+}
+
+window.addEventListener("afterprint", ()=>{
+  document.body.classList.remove('print-boletim','print-geral');
+});
+</script>
+</body>
+</html>
