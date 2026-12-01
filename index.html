@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0c2a4a">
-<meta name="description" content="Sistema de Históricos Escolares da SEMED Anadia.">
-<title>Históricos Escolares | SEMED Anadia</title>
+<meta name="description" content="Portal de Sistemas da SEMED Anadia.">
+<title>Portal de Sistemas | SEMED Anadia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
@@ -99,7 +99,7 @@ h2{font:600 clamp(28px,3.4vw,38px)/1.15 var(--serif);letter-spacing:-.5px;color:
 .steps h3{font:600 21px var(--serif);margin:0 0 6px;color:var(--navy)}
 .steps p{margin:0;color:var(--muted);font-size:15px}
 
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);box-shadow:0 20px 44px #0c2a4a1f}
 .art{position:relative;height:128px;display:flex;align-items:flex-end;justify-content:space-between;padding:20px 28px;color:#fff;background:linear-gradient(120deg,#0c2a4a,#176aa3);overflow:hidden}
@@ -144,6 +144,8 @@ footer p{margin:0}
   .stage{min-height:310px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.row:not(.h),.ok{opacity:1}.reveal{opacity:1;transform:none}}
+.gestao .art{background:linear-gradient(120deg,#102033,#2e6fa5)} .gestao .btn{background:#24527a}
+@media(min-width:861px) and (max-width:1050px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -151,11 +153,11 @@ footer p{margin:0}
   <div class="wrap">
     <a class="brand" href="#topo">
       <span class="mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#d9a93b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v6"/></svg></span>
-      <span>SEMED Anadia<small>Sistema de Históricos Escolares</small></span>
+      <span>SEMED Anadia<small>Portal de Sistemas</small></span>
     </a>
     <nav aria-label="Navegação principal">
       <a href="#como-funciona">Como funciona</a>
-      <a href="#modelos" class="cta">Escolher modelo</a>
+      <a href="#modelos" class="cta">Acessar sistemas</a>
     </nav>
   </div>
 </header>
@@ -166,19 +168,19 @@ footer p{margin:0}
       <div class="org">Secretaria Municipal de Educação</div>
       <div class="stage">
         <div class="slide active">
-          <h1>Históricos escolares com mais praticidade.</h1>
-          <p>Uma solução de apoio à rotina escolar para organizar os registros dos estudantes e preparar históricos com mais <b>agilidade e clareza</b>.</p>
-          <div class="actions"><a class="btn btn-gold" href="#modelos">Escolher modelo</a><a class="btn btn-line" href="#como-funciona">Ver como funciona</a></div>
+          <h1>Sistemas educacionais em um só lugar.</h1>
+          <p>Acesse ferramentas de apoio à gestão escolar, aos registros dos estudantes e à administração de servidores da rede municipal.</p>
+          <div class="actions"><a class="btn btn-gold" href="#modelos">Acessar sistemas</a><a class="btn btn-line" href="#como-funciona">Ver como funciona</a></div>
         </div>
         <div class="slide">
-          <h1>Organização para a vida escolar.</h1>
-          <p>Reúna as informações do estudante em um documento organizado, pronto para <b>conferência e emissão</b> pela unidade escolar.</p>
-          <div class="actions"><a class="btn btn-gold" href="#modelos">Conhecer os modelos</a></div>
+          <h1>Gestão de funcionários da rede municipal.</h1>
+          <p>Organize cadastros, vínculos, lotação, frequência e relatórios dos servidores.</p>
+          <div class="actions"><a class="btn btn-gold" href="#modelos">Conhecer os sistemas</a></div>
         </div>
         <div class="slide">
           <h1>Regular ou EJA: escolha o modelo.</h1>
           <p>O sistema tem modelos para o <b>Ensino Fundamental regular</b> e para a <b>Educação de Jovens e Adultos</b>.</p>
-          <div class="actions"><a class="btn btn-gold" href="#modelos">Acessar modelos</a></div>
+          <div class="actions"><a class="btn btn-gold" href="#modelos">Acessar sistemas</a></div>
         </div>
       </div>
       <div class="controls" aria-label="Controles do slide">
@@ -216,22 +218,22 @@ footer p{margin:0}
 
 <main class="wrap">
   <div class="facts reveal" aria-label="Resumo do sistema">
-    <div class="fact"><b>2</b><span>modelos de histórico<br>em um só lugar</span></div>
+    <div class="fact"><b>2</b><span>sistemas integrados<br>em um só portal</span></div>
     <div class="fact"><b>1º–9º</b><span>ano no Ensino<br>Fundamental regular</span></div>
     <div class="fact"><b>1º–9º</b><span>período na Educação<br>de Jovens e Adultos</span></div>
   </div>
 
   <section class="s" id="como-funciona">
-    <div class="head reveal"><h2>Do registro ao documento em três etapas</h2><p>Um caminho simples para a secretaria escolar.</p></div>
+    <div class="head reveal"><h2>Acesse as ferramentas da SEMED</h2><p>Escolha o sistema de acordo com sua atividade.</p></div>
     <ol class="steps reveal">
-      <li><h3>Escolha o modelo</h3><p>Selecione o histórico do Ensino Fundamental regular ou da EJA.</p></li>
-      <li><h3>Preencha os dados</h3><p>Informe os dados do estudante e as notas de cada componente curricular.</p></li>
-      <li><h3>Confira e emita</h3><p>Revise o documento na tela e faça a emissão pela unidade escolar.</p></li>
+      <li><h3>Escolha o sistema</h3><p>Acesse Históricos Escolares ou Gestão de Funcionários.</p></li>
+      <li><h3>Preencha os dados</h3><p>Utilize os formulários e recursos do sistema escolhido.</p></li>
+      <li><h3>Confira e emita</h3><p>Confira os registros e emita os documentos disponíveis.</p></li>
     </ol>
   </section>
 
   <section class="s" id="modelos">
-    <div class="head reveal"><h2>Escolha o tipo de histórico</h2><p>Selecione uma das opções abaixo para abrir o formulário correspondente.</p></div>
+    <div class="head reveal"><h2>Sistemas disponíveis</h2><p>Selecione o sistema ou modelo que deseja utilizar.</p></div>
     <div class="cards">
       <article class="card reveal">
         <div class="art" aria-hidden="true">
@@ -255,9 +257,13 @@ footer p{margin:0}
           <a class="btn" href="./historico_escolar_eja.html">Abrir modelo EJA →</a>
         </div>
       </article>
+      <article class="card gestao reveal">
+        <div class="art" aria-hidden="true"><svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M17 3a4 4 0 0 1 0 8M19 14a6 6 0 0 1 3 5v2"/></svg><span>Gestão de pessoal</span></div>
+        <div class="body"><h3>Gestão de Funcionários</h3><p>Cadastro, vínculos, lotação, frequência e relatórios dos servidores municipais.</p><a class="btn" href="./gestao-funcionarios.html">Acessar gestão →</a><p style="margin-top:12px;font-size:12px">Desenvolvido por Wandrik Santos</p></div>
+      </article>
     </div>
     <div class="credit reveal">
-      <p>Iniciativa da SEMED · Sistemas. Desenvolvido por <strong>Rogério Cerqueira</strong> e <strong>Natanael Fernandez</strong>.</p>
+      <p>Iniciativa da SEMED · Históricos Escolares desenvolvidos por <strong>Rogério Cerqueira</strong> e <strong>Natanael Fernandez</strong>.</p>
     </div>
   </section>
 </main>
@@ -265,8 +271,8 @@ footer p{margin:0}
 <div class="band" aria-hidden="true"></div>
 <footer>
   <div class="wrap">
-    <p><strong>SEMED Anadia</strong> · Alagoas &nbsp;|&nbsp; Sistema de Históricos Escolares</p>
-    <p>Desenvolvido por <strong>Rogério Cerqueira</strong> e <strong>Natanael Fernandez</strong></p>
+    <p><strong>SEMED Anadia</strong> · Alagoas &nbsp;|&nbsp; Portal de Sistemas</p>
+    <p>Históricos: <strong>Rogério Cerqueira</strong> e <strong>Natanael Fernandez</strong> · Gestão: <strong>Wandrik Santos</strong></p>
   </div>
 </footer>
 
