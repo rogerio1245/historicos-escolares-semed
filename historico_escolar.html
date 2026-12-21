@@ -144,7 +144,15 @@
  .matrix-tools button{background:#174a7e;color:white;border:0;border-radius:5px;padding:8px;cursor:pointer}
  .matrix-tools select{max-width:100%;padding:6px;flex:1;min-width:140px}
  @media print{.matrix-tools{display:none!important}.sheet.matrix-compact .curr td{padding-top:1px!important;padding-bottom:1px!important}.sheet.matrix-compact .curr input{padding:0!important}.sheet.matrix-compact .signature{margin-top:16px}.sheet.matrix-compact .curr tr.component-empty td{height:auto!important;min-height:0!important}}
- </style></head><body><div class="app">
+ 
+/* Nome integral da escola na impressão, sem depender da altura do textarea. */
+.records .recschool-print{display:none}
+@media print{
+  #paper .records textarea.recschool{display:none!important}
+  #paper .records .recschool-print{display:block!important;font:7.5pt/1.15 Arial,Helvetica,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;color:#000}
+  #paper .sheet:nth-child(2) .certificate-frame{margin-top:8px!important}
+}
+</style></head><body><div class="app">
 <div class="panel"><h1>Histórico Escolar</h1><p>Anadia - AL · SALVE O PREECHIMENTO ANTES DE IMPRIMIR.</p>
 <div class="formgrid">
 <label class="field wide">Escola<div class="school-select-row"><select id="school" aria-label="Selecionar escola"></select><button type="button" class="school-add-btn no-print" onclick="toggleSchoolAdmin(true)">+ ADICIONAR ESCOLA</button><button type="button" class="school-delete-btn no-print" onclick="deleteAddedSchool()">EXCLUIR ESCOLA</button></div></label><label class="field">Código INEP<input id="inep" readonly></label><label class="field">Telefone da escola<input id="phone" placeholder="(82) ..."></label>
@@ -445,4 +453,14 @@ function openRecord(event){
 
 window.addEventListener('beforeprint',()=>{const sheet=document.querySelector('#paper .sheet');sheet.classList.toggle('matrix-compact',componentRows().filter(r=>!r.classList.contains('component-hidden')).length>23);});
 window.addEventListener('afterprint',()=>document.querySelector('#paper .sheet').classList.remove('matrix-compact'));
+
+function syncSchoolPrint(){
+  document.querySelectorAll('#records textarea.recschool').forEach(el=>{
+    let text=el.parentElement.querySelector('.recschool-print');
+    if(!text){text=document.createElement('span');text.className='recschool-print';el.after(text);}
+    text.textContent=el.value;
+  });
+}
+window.addEventListener('beforeprint',syncSchoolPrint);
+syncSchoolPrint();
 </script></body></html>
