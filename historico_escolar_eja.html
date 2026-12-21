@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gerador de Histórico Escolar EJA — Anadia/AL</title>
 <style>
-:root{font-family:Arial,Helvetica,sans-serif;color:#111}*{box-sizing:border-box}body{margin:0;background:#eef1f5}.app{max-width:1200px;margin:24px auto;padding:0 16px}.panel{background:#fff;border:1px solid #d5dbe3;border-radius:12px;padding:18px;margin-bottom:16px}.panel h1{font-size:23px;margin:0 0 8px}.panel p{color:#4b5563;margin:0 0 14px}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700}.field input,.field select,.field textarea{width:100%;font:14px Arial;padding:9px;border:1px solid #b8c1cc;border-radius:6px;background:#fff}.wide{grid-column:span 2}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{border:0;border-radius:7px;padding:10px 15px;font-weight:bold;cursor:pointer;background:#174a7e;color:white}.actions .secondary{background:#e5eaf0;color:#182230}.hint{font-size:12px;color:#555;margin-top:8px}.sheet{background:white;max-width:210mm;margin:18px auto;padding:10mm;box-shadow:0 2px 12px #0002;font-size:9pt}.schoolhead{text-align:center;border:1px solid #333;padding:7px 10px;position:relative;min-height:75px}.schoolhead h3{margin:3px;font-size:11pt}.schoolhead p{margin:3px}.schoolhead{display:grid;grid-template-columns:68px minmax(0,1fr) 68px;align-items:center;gap:10px;padding:7px 8px;min-height:88px}.schoolhead-text{min-width:0;text-align:center}.schoolhead .head-logo{width:64px;height:76px;object-fit:contain;display:block;margin:auto}.schoolhead .schoolhead-text p{margin:2px 0;font-size:8.5pt;line-height:1.15}.schoolhead .schoolhead-text h3{margin:3px 0;font-size:10.5pt;line-height:1.15}@media print{.schoolhead{break-inside:avoid}.schoolhead .head-logo{width:62px;height:72px}}@media(max-width:520px){.schoolhead{grid-template-columns:48px minmax(0,1fr) 48px;gap:4px;padding:5px}.schoolhead .head-logo{width:45px;height:58px}.schoolhead .schoolhead-text p{font-size:7pt}.schoolhead .schoolhead-text h3{font-size:8pt}}.doc-title{text-align:center;font-weight:bold;font-size:13pt;margin:14px 0}.info{border-collapse:collapse;width:100%;table-layout:fixed;margin-bottom:8px}.info td,.info th{border:1px solid #333;padding:4px;vertical-align:middle}.curr{font-size:7pt;border-collapse:collapse;width:100%;table-layout:fixed}.curr th,.curr td{border:1px solid #333;text-align:center;padding:3px 1px;overflow-wrap:anywhere}.curr th:first-child,.curr td:first-child{width:24%;text-align:left;padding-left:4px;font-size:7.2pt}.curr .group th{font-size:8pt;height:25px}.curr .group th:first-child{text-align:center}.curr .group .fund2{border-left:2px solid #111!important}.curr .fund2-start{border-left:2px solid #111!important}.curr .disabled-cell{background:#f4f4f4;color:#111}.curr .ch-input{width:100%;border:0;border-radius:0;outline:none;text-align:center;font-size:7pt;padding:1px;background:transparent;appearance:none;-webkit-appearance:none;box-shadow:none}.curr .ch-input:focus{outline:1px solid #4385d1;background:#eef6ff}.curr .total-ch{font-weight:bold}.curr input{width:100%;min-width:0;border:0;text-align:center;font-size:7pt;padding:1px;background:transparent}.curr input:focus{outline:1px solid #4385d1;background:#eef6ff}.curr .ch-input::-webkit-inner-spin-button,.curr .ch-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.small{font-size:8pt}.legal{font-size:8pt;margin:8px 0}.signature{display:flex;justify-content:space-between;gap:25px;margin:32px 10px 12px;text-align:center}.signature div{width:48%;border-top:1px solid #333;padding-top:5px;font-size:8pt}.section-title{text-align:center;font-weight:bold;margin:5px 0 10px}.records{table-layout:fixed}.records th:nth-child(1),.records td:nth-child(1){width:19%}.records th:nth-child(2),.records td:nth-child(2){width:10%}.records th:nth-child(3),.records td:nth-child(3){width:39%}.records th:nth-child(4),.records td:nth-child(4){width:22%}.records th:nth-child(5),.records td:nth-child(5){width:10%}.records td input,.records td select,.records td textarea{width:100%;min-width:0;border:0;padding:3px;font:8pt Arial,sans-serif;background:transparent;box-sizing:border-box}.records td textarea{display:block;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.2;min-height:22px}.records th,.records td{padding:5px;overflow-wrap:anywhere}.records th[contenteditable="true"]{outline:0;cursor:text}.records th[contenteditable="true"]:focus{outline:1px solid #4385d1;background:#eef6ff}.criteria{font-size:8pt;line-height:1.25}.certificate-frame{position:relative;border:1.5px solid #c49a3a;padding:12px 10px 8px;margin:14px 0 0;outline:1px solid #e5c875;outline-offset:3px}.certificate-frame:before,.certificate-frame:after{content:"❧";position:absolute;color:#c49a3a;font-size:18px;line-height:1;background:#fff;padding:0 3px}.certificate-frame:before{top:-9px;left:8px}.certificate-frame:after{top:-9px;right:8px;transform:scaleX(-1)}.certificate{text-align:center;font-weight:bold;margin:0}.certificate-frame .signature{margin:24px 10px 10px}.certificate-frame .footer{margin-top:8px}.cert-heading{display:inline-block;position:relative;border:0;border-radius:0;padding:2px 12px;line-height:1.05;white-space:nowrap;color:#111;isolation:isolate}.cert-heading::before{content:"✪";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34pt;line-height:1;color:#c49a3a;opacity:.18;z-index:-1;pointer-events:none}.cert-ornament{display:none}.obs{min-height:40px;border:1px solid #777;background:#e6e6e6;padding:8px 10px;overflow-wrap:anywhere}.obs-title{border:1px solid #777;border-bottom:0;background:#e6e6e6;padding:5px 8px;margin-bottom:0!important}.obs[contenteditable="true"],.obs-title[contenteditable="true"]{cursor:text;outline:0}.obs[contenteditable="true"]:focus,.obs-title[contenteditable="true"]:focus{outline:1px solid #4385d1}.footer{text-align:center;font-size:8pt;margin-top:10px}.pagebreak{break-before:page;page-break-before:always}.no-print{display:block}
+:root{font-family:Arial,Helvetica,sans-serif;color:#111}*{box-sizing:border-box}body{margin:0;background:#eef1f5}.app{max-width:1200px;margin:24px auto;padding:0 16px}.panel{background:#fff;border:1px solid #d5dbe3;border-radius:12px;padding:18px;margin-bottom:16px}.panel h1{font-size:23px;margin:0 0 8px}.panel p{color:#4b5563;margin:0 0 14px}.formgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:700}.field input,.field select,.field textarea{width:100%;font:14px Arial;padding:9px;border:1px solid #b8c1cc;border-radius:6px;background:#fff}.wide{grid-column:span 2}.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{border:0;border-radius:7px;padding:10px 15px;font-weight:bold;cursor:pointer;background:#174a7e;color:white}.actions .secondary{background:#e5eaf0;color:#182230}.hint{font-size:12px;color:#555;margin-top:8px}.sheet{background:white;max-width:210mm;margin:18px auto;padding:10mm;box-shadow:0 2px 12px #0002;font-size:9pt}.schoolhead{text-align:center;border:1px solid #333;padding:7px 10px;position:relative;min-height:75px}.schoolhead h3{margin:3px;font-size:11pt}.schoolhead p{margin:3px}.schoolhead{display:grid;grid-template-columns:68px minmax(0,1fr) 68px;align-items:center;gap:10px;padding:7px 8px;min-height:88px}.schoolhead-text{min-width:0;text-align:center}.schoolhead .head-logo{width:64px;height:76px;object-fit:contain;display:block;margin:auto}.schoolhead .schoolhead-text p{margin:2px 0;font-size:8.5pt;line-height:1.15}.schoolhead .schoolhead-text h3{margin:3px 0;font-size:10.5pt;line-height:1.15}@media print{.schoolhead{break-inside:avoid}.schoolhead .head-logo{width:62px;height:72px}}@media(max-width:520px){.schoolhead{grid-template-columns:48px minmax(0,1fr) 48px;gap:4px;padding:5px}.schoolhead .head-logo{width:45px;height:58px}.schoolhead .schoolhead-text p{font-size:7pt}.schoolhead .schoolhead-text h3{font-size:8pt}}.doc-title{text-align:center;font-weight:bold;font-size:13pt;margin:14px 0}.info{border-collapse:collapse;width:100%;table-layout:fixed;margin-bottom:8px}.info td,.info th{border:1px solid #333;padding:4px;vertical-align:middle}.curr{font-size:7pt;border-collapse:collapse;width:100%;table-layout:fixed}.curr th,.curr td{border:1px solid #333;text-align:center;padding:3px 1px;overflow-wrap:anywhere}.curr th:first-child,.curr td:first-child{width:24%;text-align:left;padding-left:4px;font-size:7.2pt}.curr .group th{font-size:8pt;height:25px}.curr .group th:first-child{text-align:center}.curr .group .fund2{border-left:2px solid #111!important}.curr .fund2-start{border-left:2px solid #111!important}.curr .disabled-cell{background:#f4f4f4;color:#111}.curr .ch-input{width:100%;border:0;border-radius:0;outline:none;text-align:center;font-size:7pt;padding:1px;background:transparent;appearance:none;-webkit-appearance:none;box-shadow:none}.curr .ch-input:focus{outline:1px solid #4385d1;background:#eef6ff}.curr .total-ch{font-weight:bold}.curr input{width:100%;min-width:0;border:0;text-align:center;font-size:7pt;padding:1px;background:transparent}.curr input:focus{outline:1px solid #4385d1;background:#eef6ff}.curr .ch-input::-webkit-inner-spin-button,.curr .ch-input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.small{font-size:8pt}.legal{font-size:8pt;margin:8px 0}.signature{display:flex;justify-content:space-between;gap:25px;margin:32px 10px 12px;text-align:center}.signature div{width:48%;border-top:1px solid #333;padding-top:5px;font-size:8pt}.section-title{text-align:center;font-weight:bold;margin:5px 0 10px}.records{table-layout:fixed}.records th:nth-child(1),.records td:nth-child(1){width:19%}.records th:nth-child(2),.records td:nth-child(2){width:10%}.records th:nth-child(3),.records td:nth-child(3){width:52%}.records th:nth-child(4),.records td:nth-child(4){width:13%}.records th:nth-child(5),.records td:nth-child(5){width:6%}.records th:nth-child(4),.records td:nth-child(4),.records th:nth-child(5),.records td:nth-child(5){text-align:center;vertical-align:middle}.records td:nth-child(4) input,.records td:nth-child(5) input{text-align:center!important}.records td input,.records td select,.records td textarea{width:100%;min-width:0;border:0;padding:3px;font:8pt Arial,sans-serif;background:transparent;box-sizing:border-box}.records td textarea{display:block;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.2;min-height:22px}.records th,.records td{padding:5px;overflow-wrap:anywhere}.records th[contenteditable="true"]{outline:0;cursor:text}.records th[contenteditable="true"]:focus{outline:1px solid #4385d1;background:#eef6ff}.criteria{font-size:8pt;line-height:1.25}.certificate-frame{position:relative;border:1.5px solid #c49a3a;padding:12px 10px 8px;margin:14px 0 0;outline:1px solid #e5c875;outline-offset:3px}.certificate-frame:before,.certificate-frame:after{content:"❧";position:absolute;color:#c49a3a;font-size:18px;line-height:1;background:#fff;padding:0 3px}.certificate-frame:before{top:-9px;left:8px}.certificate-frame:after{top:-9px;right:8px;transform:scaleX(-1)}.certificate{text-align:center;font-weight:bold;margin:0}.certificate-block .signature{margin:24px 10px 10px}.certificate-block .footer{margin-top:8px}.cert-heading{display:inline-block;position:relative;border:0;border-radius:0;padding:2px 12px;line-height:1.05;white-space:nowrap;color:#111;isolation:isolate}.cert-heading::before{content:"✪";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:34pt;line-height:1;color:#c49a3a;opacity:.18;z-index:-1;pointer-events:none}.cert-ornament{display:none}.obs{min-height:40px;border:1px solid #777;background:#e6e6e6;padding:8px 10px;overflow-wrap:anywhere}.obs-title{border:1px solid #777;border-bottom:0;background:#e6e6e6;padding:5px 8px;margin-bottom:0!important}.obs[contenteditable="true"],.obs-title[contenteditable="true"]{cursor:text;outline:0}.obs[contenteditable="true"]:focus,.obs-title[contenteditable="true"]:focus{outline:1px solid #4385d1}.footer{text-align:center;font-size:8pt;margin-top:10px}.pagebreak{break-before:page;page-break-before:always}.no-print{display:block}
 @page{size:A4 portrait;margin:9mm}@media print{body{background:#fff}.app,.no-print{display:none!important}.sheet{box-shadow:none;margin:0;max-width:none;padding:0;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheet input,.sheet textarea{color:#000}.records td textarea{height:auto!important;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere;resize:none}.records td input{white-space:normal}.sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(max-width:750px){.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{overflow-x:auto;padding:6mm}.curr{font-size:6pt}.curr th:first-child,.curr td:first-child{width:28%}}
 
@@ -29,26 +29,166 @@
 
 @media print{.school-admin,.school-add-btn,.school-delete-btn{display:none!important}.records td textarea{height:auto!important;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere;resize:none}.records td input{white-space:normal}.sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(max-width:650px){.school-admin{grid-template-columns:1fr}}
-@media print {
-  .sheet:nth-child(2) .records th,.sheet:nth-child(2) .records td{padding:3px 4px!important;vertical-align:middle!important}
-  .sheet:nth-child(2) .records td textarea{font-size:7.5pt!important;line-height:1.12!important;padding:1px 2px!important}
-  .sheet:nth-child(2) .criteria{font-size:7.3pt!important;line-height:1.12!important}
-  .sheet:nth-child(2) .section-title{margin-top:10px!important;margin-bottom:5px!important}
-  .sheet:nth-child(2) .obs-title{margin-top:10px!important;padding:4px 7px!important}
-  .sheet:nth-child(2) .obs{min-height:38px!important;padding:7px 9px!important;line-height:1.2!important}
-  .sheet:nth-child(2) .certificate-frame{margin-top:28mm!important;padding:11px 10px 8px!important;outline-offset:2px!important;break-inside:avoid!important;page-break-inside:avoid!important}
-  .sheet:nth-child(2) .certificate p{margin:6px 0!important;line-height:1.2!important}
-  .sheet:nth-child(2) #pCertStudent{font-size:9pt!important;line-height:1.2!important;margin:5px 0!important}
-  .sheet:nth-child(2) .certificate-frame .signature{margin:20px 10px 8px!important;gap:20px!important}
-  .sheet:nth-child(2) .certificate-frame .footer{font-size:7.5pt!important;margin-top:6px!important;line-height:1.2!important}
-}
+
 
  .curr tr.component-hidden{display:none!important}
  .matrix-tools{margin:8px 0;font:12px Arial;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
  .matrix-tools button{background:#174a7e;color:white;border:0;border-radius:5px;padding:8px;cursor:pointer}
  .matrix-tools select{max-width:100%;padding:6px;flex:1;min-width:140px}
  @media print{.matrix-tools{display:none!important}.sheet.matrix-compact .curr td{padding-top:1px!important;padding-bottom:1px!important}.sheet.matrix-compact .curr input{padding:0!important}.sheet.matrix-compact .signature{margin-top:16px}.sheet.matrix-compact .curr tr.component-empty td{height:auto!important;min-height:0!important}}
- </style></head><body><div class="app">
+ 
+@media print{
+  .sheet:nth-child(2){font-size:8pt}
+  .sheet:nth-child(2) .section-title{margin:2px 0 5px}
+  .sheet:nth-child(2) .info td,.sheet:nth-child(2) .info th{padding:2px}
+  .sheet:nth-child(2) .records th,.sheet:nth-child(2) .records td{padding:2px}
+  .sheet:nth-child(2) .criteria{font-size:7.3pt;line-height:1.12}
+  .sheet:nth-child(2) .obs{min-height:28px;padding:4px 7px}
+  .sheet:nth-child(2) .obs-title{padding:3px 7px;margin-top:8px!important}
+  .sheet:nth-child(2) .certificate-frame{padding:7px 8px 5px;margin:8px 0 0;outline-offset:1px}
+  .sheet:nth-child(2) .certificate p{margin:4px 0;line-height:1.15}
+  .sheet:nth-child(2) #pCertStudent{font-size:9pt;line-height:1.1;margin:3px 0;overflow-wrap:anywhere}
+  .sheet:nth-child(2) .certificate-block .signature{margin:12px 8px 5px;gap:12px}
+  .sheet:nth-child(2) .certificate-block .footer{font-size:7pt;margin-top:4px;line-height:1.15}
+}
+@media print{
+  /* Registros complementares: sem controles nativos e sem cortar nomes longos */
+  .sheet:nth-child(2) .records{width:100%;border-collapse:collapse;table-layout:fixed}
+  .sheet:nth-child(2) .records th,.sheet:nth-child(2) .records td{padding:1.5px 3px!important;vertical-align:middle;line-height:1.05}
+  .sheet:nth-child(2) .records td input,
+  .sheet:nth-child(2) .records td select,
+  .sheet:nth-child(2) .records td textarea{
+    display:block;width:100%;max-width:100%;min-width:0;height:auto!important;min-height:0;
+    margin:0;padding:0!important;border:0!important;border-radius:0!important;
+    font:6.7pt Arial,Helvetica,sans-serif!important;line-height:1.05!important;
+    color:#000!important;background:transparent!important;resize:none!important;
+    overflow:hidden!important;appearance:none!important;-webkit-appearance:none!important;
+    box-shadow:none!important;outline:0!important;white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  .sheet:nth-child(2) .records td textarea::-webkit-resizer{display:none!important}
+  .sheet:nth-child(2) .records tr{break-inside:avoid;page-break-inside:avoid}
+  .sheet:nth-child(2) .section-title[style*="margin-top:18px"]{margin-top:5px!important}
+  .sheet:nth-child(2) .criteria{font-size:6.4pt;line-height:1.08}
+  .sheet:nth-child(2) .criteria br+br{line-height:0.65}
+  .sheet:nth-child(2) .obs-title{margin-top:4px!important}
+  .sheet:nth-child(2) .obs{min-height:0!important;padding:3px 6px!important;line-height:1.1}
+  .sheet:nth-child(2) .certificate-frame{margin-top:6px!important;padding:6px 8px 4px!important}
+  .sheet:nth-child(2) .certificate-block .signature{margin:10px 8px 4px!important}
+  .sheet:nth-child(2) .certificate-block .footer{margin-top:3px!important}
+}
+/* Ajuste fino da distribuição vertical na segunda página */
+@media print{
+  .sheet:nth-child(2) .section-title[style*="margin-top:18px"]{
+    margin-top:6px!important;
+    margin-bottom:7px!important;
+  }
+  .sheet:nth-child(2) .criteria{
+    font-size:6.7pt!important;
+    line-height:1.13!important;
+  }
+  .sheet:nth-child(2) .criteria br+br{
+    line-height:1!important;
+  }
+  .sheet:nth-child(2) .obs-title{
+    margin-top:16px!important;
+    padding:4px 7px!important;
+  }
+  .sheet:nth-child(2) .obs{
+    padding:5px 7px!important;
+  }
+  .sheet:nth-child(2) .certificate-frame{
+    /* Aproxima o certificado das observações, sem criar um vão artificial */
+    margin-top:8px!important;
+    padding:7px 8px 5px!important;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .sheet:nth-child(2) .certificate-block .signature{
+    margin:12px 8px 5px!important;
+  }
+  .sheet:nth-child(2) .certificate-block .footer{
+    margin-top:4px!important;
+  }
+  /* Nunca imprimir botões, setas ou controles nativos das caixas de edição */
+  .sheet:nth-child(2) input,
+  .sheet:nth-child(2) select,
+  .sheet:nth-child(2) textarea{
+    appearance:none!important;
+    -webkit-appearance:none!important;
+    background-image:none!important;
+    box-shadow:none!important;
+    resize:none!important;
+  }
+  .sheet:nth-child(2) select::-ms-expand{display:none!important}
+  .sheet:nth-child(2) textarea::-webkit-resizer{display:none!important}
+}
+
+/* V5: restaurar proporções legíveis e distribuir o conteúdo verticalmente na impressão */
+@media print {
+  .sheet:nth-child(2) { font-size: 9pt !important; }
+  .sheet:nth-child(2) .records th,
+  .sheet:nth-child(2) .records td { padding: 3px 4px !important; line-height: 1.15 !important; vertical-align: middle !important; }
+  .sheet:nth-child(2) .records td input,
+  .sheet:nth-child(2) .records td select,
+  .sheet:nth-child(2) .records td textarea {
+    font: 7.5pt Arial, Helvetica, sans-serif !important; line-height: 1.15 !important;
+    padding: 1px 0 !important; height: auto !important; min-height: 0 !important;
+    overflow: hidden !important; resize: none !important; appearance: none !important;
+    -webkit-appearance: none !important; box-shadow: none !important; outline: 0 !important;
+  }
+  .sheet:nth-child(2) .records td textarea::-webkit-resizer { display: none !important; }
+  .sheet:nth-child(2) .section-title[style*="margin-top:18px"] {
+    margin-top: 12px !important; margin-bottom: 10px !important;
+  }
+  .sheet:nth-child(2) .criteria { font-size: 7.7pt !important; line-height: 1.2 !important; }
+  .sheet:nth-child(2) .criteria br+br { line-height: 1.2 !important; }
+  .sheet:nth-child(2) .obs-title { margin-top: 14px !important; padding: 5px 8px !important; }
+  .sheet:nth-child(2) .obs { min-height: 38px !important; padding: 7px 9px !important; line-height: 1.2 !important; }
+  .sheet:nth-child(2) .certificate-frame {
+    margin-top: 10px !important; padding: 11px 10px 8px !important;
+    outline-offset: 2px !important; break-inside: avoid !important; page-break-inside: avoid !important;
+  }
+  .sheet:nth-child(2) .certificate p { margin: 6px 0 !important; line-height: 1.2 !important; }
+  .sheet:nth-child(2) #pCertStudent { font-size: 9pt !important; line-height: 1.2 !important; margin: 5px 0 !important; }
+  .sheet:nth-child(2) .certificate-block .signature { margin: 20px 10px 8px !important; gap: 20px !important; }
+  .sheet:nth-child(2) .certificate-block .footer { font-size: 7.5pt !important; margin-top: 6px !important; line-height: 1.2 !important; }
+}
+
+
+/* V6: distribuir a segunda página até perto do rodapé, mantendo uma folga visual */
+@media print {
+  .sheet:nth-child(2) .certificate-frame {
+    margin-top: 28mm !important;
+  }
+}
+
+
+/* Nome integral da escola na impressão, sem depender da altura do textarea. */
+.records .recschool-print{display:none}
+@media print{
+  #paper .records textarea.recschool{display:none!important}
+  #paper .records .recschool-print{display:block!important;font:7.5pt/1.15 Arial,Helvetica,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;color:#000}
+  #paper .sheet:nth-child(2) .certificate-frame{margin-top:8px!important}
+}
+
+.certificate-block .signature{margin-top:36px}
+@media print{.certificate-block{break-inside:avoid;page-break-inside:avoid}.sheet:nth-child(2) .certificate-block .signature{margin-top:12px!important}}
+
+/* Distribuição adaptativa exclusiva da impressão da segunda folha. */
+@media print {
+ #paper > .sheet:nth-child(2) { display:flex; flex-direction:column; width:192mm; height:268mm; min-height:0; overflow:visible; }
+ #paper > .sheet:nth-child(2) > * { flex-shrink:0; }
+ #paper > .sheet:nth-child(2) > .section-title[style*="margin-top:18px"] { margin-top:auto!important; padding-top:8px; }
+ #paper > .sheet:nth-child(2) > .obs-title { margin-top:auto!important; }
+ #paper > .sheet:nth-child(2) > .certificate-block { margin-top:auto; padding-top:10px; overflow-wrap:anywhere; }
+ #paper > .sheet:nth-child(2) .certificate-block .signature { margin-top:48px!important; }
+ #paper > .sheet:nth-child(2) .certificate-frame { margin-top:0!important; }
+ #paper > .sheet:nth-child(2).print-tight .criteria:not(.obs) { font-size:6.7pt!important; line-height:1.12!important; }
+ #paper > .sheet:nth-child(2).print-tight .certificate-block .signature { margin-top:48px!important; }
+ #paper > .sheet:nth-child(2).print-tight > .certificate-block { padding-top:4px; }
+}
+
+</style></head><body><div class="app">
 <div class="panel"><h1>Gerador de Histórico Escolar — EJA</h1><p>Anadia · modelo EJA 1º e 2º Segmento, com 9 períodos. Arquivo local, sem banco de dados e sem servidor. Preencha os dados e use “Imprimir / Salvar em PDF”.</p>
 <div class="formgrid">
 <label class="field wide">Escola<div class="school-select-row"><select id="school" aria-label="Selecionar escola"></select><button type="button" class="school-add-btn no-print" onclick="toggleSchoolAdmin(true)">+ ADICIONAR ESCOLA</button><button type="button" class="school-delete-btn no-print" onclick="deleteAddedSchool()">EXCLUIR ESCOLA</button></div></label><label class="field">Código INEP<input id="inep" readonly></label><label class="field">Telefone da escola<input id="phone" placeholder="(82) ..."></label>
@@ -70,10 +210,10 @@
 <table class="info"><tr><td colspan="2">Nome do Aluno: <b id="pStudent"></b></td><td>Sexo: <b id="pSex"></b></td><td>CPF: <b id="pCpf"></b></td></tr><tr><td>Data de Nascimento: <b id="pBirth"></b></td><td>Naturalidade: <b id="pNatural">Anadia</b></td><td>Estado: <b id="pState">AL</b></td><td>Nacionalidade: <b id="pNationality">BRASILEIRO(A)</b></td></tr><tr><td rowspan="2" style="text-align:center;font-weight:bold">Filiação</td><td colspan="3">Mãe: <b id="pMother"></b></td></tr><tr><td colspan="3">Pai: <b id="pFather"></b></td></tr></table>
 <div class="matrix-tools no-print"><button type="button" onclick="addComponent()">+ Adicionar componente</button><select id="componentChoice" aria-label="Selecionar componente para inserir abaixo, ocultar ou restaurar"></select><button type="button" onclick="toggleComponent()">Ocultar / restaurar selecionado</button><button type="button" onclick="restoreComponents()">Restaurar todos</button></div><table class="curr" id="curriculum"></table>
 <div class="legal"><b>Fundamento Legal:</b> Lei Federal 9394/96, artigos 32, 33 e 34; Lei Federal 11.274/2006; Resolução CNE/CEB nº 07/2010.<br><b>Legenda:</b> C – Conceito · N – Nota · CH – Carga Horária<br>Este documento não pode conter emendas ou rasuras.</div><p style="text-align:center;margin-top:12px" id="pDate"></p><div class="signature"><div>SECRETÁRIO(A) ESCOLAR<br>Nome: <span id="pSecretary"></span><br>REGISTRO OU PORTARIA N.º: <span id="pSecretaryReg"></span></div><div>GESTOR(A) ESCOLAR OU VICE-GESTOR(A) ESCOLAR<br>Nome: <span id="pManager"></span><br>REGISTRO OU PORTARIA N.º: <span id="pManagerReg"></span></div></div></section>
-<section class="sheet pagebreak"><div class="section-title">REGISTROS COMPLEMENTARES</div><table class="info records"><colgroup><col style="width:19%"><col style="width:10%"><col style="width:39%"><col style="width:22%"><col style="width:10%"></colgroup><thead><tr><th contenteditable="true" spellcheck="false" aria-label="Editar título da coluna">CICLO/PERÍODO / SÉRIE</th><th>ANO</th><th>UNIDADE ESCOLAR</th><th>MUNICÍPIO</th><th>UF</th></tr></thead><tbody id="records"></tbody></table>
+<section class="sheet pagebreak"><div class="section-title">REGISTROS COMPLEMENTARES</div><table class="info records"><colgroup><col style="width:19%"><col style="width:10%"><col style="width:52%"><col style="width:13%"><col style="width:6%"></colgroup><thead><tr><th contenteditable="true" spellcheck="false" aria-label="Editar título da coluna">CICLO/PERÍODO / SÉRIE</th><th>ANO</th><th>UNIDADE ESCOLAR</th><th>MUNICÍPIO</th><th>UF</th></tr></thead><tbody id="records"></tbody></table>
 <div class="section-title" style="margin-top:18px">CRITÉRIOS PARA PROMOÇÃO</div><div class="criteria"><b>Ensino Fundamental de 08 anos até 2009:</b><br>De 1ª à 8ª série por componente curricular igual ou superior a 6,0 (seis).<br><br><b>Ensino Fundamental em 2010:</b><br>1º ano: haverá progressão continuada, não ocorrendo a retenção do educando (a não ser por infrequência acima de 25% do total da carga horária anual); 2ª a 4ª série – média global igual ou superior a 50 pontos; 5ª a 8ª série – média por componente curricular igual ou superior a 50 pontos.<br><br><b>Ensino Fundamental de 09 anos de 2011 a 2018:</b><br>No 1º, 2º e 4º ano: haverá progressão continuada, não ocorrendo a retenção do educando (a não ser por infrequência acima de 25% do total da carga horária anual); no 3º e 5º ano: média global igual ou superior a 50 pontos; do 6º ao 9º ano: média por componente curricular igual ou superior a 50 pontos.<br><br><b>Ensino Fundamental de 09 anos a partir de 2019:</b><br>O processo de obtenção dos resultados dar-se-á bimestralmente, em 04 (quatro) bimestres para etapas organizadas em séries anuais ou em 02 (dois) bimestres para etapas organizadas em períodos semestrais. O registro do desempenho ocorrerá bimestralmente, de forma cumulativa, pelo somatório dos pontos obtidos nos instrumentos avaliativos com escala de 0 (zero) a 10 (dez) pontos. No 1º, 2º e 4º ano: média por componente curricular igual ou superior a 24 pontos, não ocorrendo retenção (salvo infrequência acima de 25% da carga horária anual). No 3º e 5º ano: média por componente curricular igual ou superior a 6,0 (seis) pontos. Do 6º ao 9º ano: média por componente curricular igual ou superior a 6,0 (seis) pontos.<br><br><b>Assiduidade exigida:</b> frequência mínima de 75% da carga horária anual.</div>
 <div class="section-title obs-title" contenteditable="true" style="margin-top:16px">OBSERVAÇÕES</div><div class="criteria obs" contenteditable="true" spellcheck="false">A prática da Educação Física é facultativa ao estudante, conforme o art. 26, § 3º, da Lei nº 9.394/1996 (LDB).</div>
-<div class="certificate-frame"><div class="certificate"><span class="cert-heading">CERTIFICADO</span><br><p style="font-weight:normal">CERTIFICAMOS, nos termos do Inciso VII, Artigo 24 da Lei Federal 9394/96, que o(a) aluno(a)</p><p style="text-decoration:underline" id="pCertStudent"></p><p style="font-weight:normal"><span id="pCertText">concluiu, com aproveitamento, o 9º Período da EJA, tendo cumprido os requisitos curriculares e as exigências legais estabelecidas, no ano letivo de</span> <span id="pConclusion"></span>.</p></div><div class="signature"><div>SECRETÁRIO(A) ESCOLAR<br>Nome: <span id="pSecretary2"></span><br>REGISTRO OU PORTARIA N.º: <span id="pSecretaryReg2"></span></div><div>GESTOR(A) ESCOLAR OU VICE-GESTOR(A) ESCOLAR<br>Nome: <span id="pManager2"></span><br>REGISTRO OU PORTARIA N.º: <span id="pManagerReg2"></span></div></div><div class="footer">Endereço: <span id="pAddress"></span><br>Anadia-Alagoas · Telefone: <span id="pPhone2"></span> · E-mail: <span id="pEmail2"></span></div></div></section>
+<div class="certificate-block"><div class="certificate-frame"><div class="certificate"><span class="cert-heading">CERTIFICADO</span><br><p style="font-weight:normal">CERTIFICAMOS, nos termos do Inciso VII, Artigo 24 da Lei Federal 9394/96, que o(a) aluno(a)</p><p style="text-decoration:underline" id="pCertStudent"></p><p style="font-weight:normal"><span id="pCertText">concluiu, com aproveitamento, o 9º Período da EJA, tendo cumprido os requisitos curriculares e as exigências legais estabelecidas, no ano letivo de</span> <span id="pConclusion"></span>.</p></div></div><div class="signature"><div>SECRETÁRIO(A) ESCOLAR<br>Nome: <span id="pSecretary2"></span><br>REGISTRO OU PORTARIA N.º: <span id="pSecretaryReg2"></span></div><div>GESTOR(A) ESCOLAR OU VICE-GESTOR(A) ESCOLAR<br>Nome: <span id="pManager2"></span><br>REGISTRO OU PORTARIA N.º: <span id="pManagerReg2"></span></div></div><div class="footer">Endereço: <span id="pAddress"></span><br>Anadia-Alagoas · Telefone: <span id="pPhone2"></span> · E-mail: <span id="pEmail2"></span></div></div></section>
 </div>
 <script>
 const schools=[['CENTRO EDUCACIONAL INFANTIL ESTEVAO DA ROCHA LIMA','27055787'],['CENTRO MUNICIPAL DE EDUCACAO INFANTIL OZANA CAVALCANTE','27230279'],['CENTRO MUNICIPAL DE EDUCACAO INFANTIL RITA BARROS DAMASO','27230260'],['ESCOLA MUNICIPAL CICERO DA ROCHA SOBRINHO','27041409'],['ESCOLA MUNICIPAL DE EDUCACAO INFANTIL DR LUIZ FERREIRA DE SOUZA','27055191'],['ESCOLA MUNICIPAL DE ENS FUND NOSSA SENHORA DA PIEDADE','27048691'],['ESCOLA MUNICIPAL DE ENSINO FUNDAMENTAL IMACULADA CONCEICAO','27219720'],['ESCOLA MUNICIPAL DR FRANCISCO MELLO','27041417'],['ESCOLA MUNICIPAL DR GERALDO TENORIO SILVEIRA','27041352'],['ESCOLA MUNICIPAL DR ULISSES BOTELHO','27041514'],['ESCOLA MUNICIPAL ED INFANTIL GOV DIVALDO SURUAGY','27041476'],['ESCOLA MUNICIPAL ED INFANTIL MARLENE PEDROSA','27041549'],['ESCOLA MUNICIPAL JOSE TENORIO DE ALBUQUERQUE LINS','27041522'],['ESCOLA MUNICIPAL LUIZA DE OLIVEIRA SURUAGY','27041492'],['ESCOLA MUNICIPAL PE JACKSON DO NASCIMENTO','27041360'],['ESCOLA MUNICIPAL PROFESSOR JOSE MEDEIROS','27041387']];
@@ -351,4 +491,37 @@ function openRecord(event){
 
 window.addEventListener('beforeprint',()=>{const sheet=document.querySelector('#paper .sheet');sheet.classList.toggle('matrix-compact',componentRows().filter(r=>!r.classList.contains('component-hidden')).length>originalSubjects.length);});
 window.addEventListener('afterprint',()=>document.querySelector('#paper .sheet').classList.remove('matrix-compact'));
+
+function syncSchoolPrint(){
+  document.querySelectorAll('#records textarea.recschool').forEach(el=>{
+    let text=el.parentElement.querySelector('.recschool-print');
+    if(!text){text=document.createElement('span');text.className='recschool-print';el.after(text);}
+    text.textContent=el.value;
+  });
+}
+window.addEventListener('beforeprint',syncSchoolPrint);
+syncSchoolPrint();
+
+function resetSecondPrint(){
+ const sheet=document.querySelector('#paper > .sheet:nth-child(2)');
+ sheet.classList.remove('print-tight');
+ for(const key of ['zoom','width','height']) sheet.style.removeProperty(key);
+}
+function fitSecondPrint(){
+ if(!window.matchMedia('print').matches)return;
+ syncSchoolPrint(); resetSecondPrint();
+ const sheet=document.querySelector('#paper > .sheet:nth-child(2)');
+ const overflow=()=>sheet.scrollHeight>sheet.clientHeight+1;
+ if(overflow())sheet.classList.add('print-tight');
+ // Se necessário, reduzir proporcionalmente sem cortar texto.
+ for(let scale=0.98;overflow() && scale>=0.10;scale-=0.02){
+  sheet.style.zoom=String(scale);
+  sheet.style.width=(192/scale)+'mm';
+  sheet.style.height=(268/scale)+'mm';
+ }
+}
+window.addEventListener('beforeprint',fitSecondPrint);
+window.addEventListener('afterprint',resetSecondPrint);
+window.matchMedia('print').addEventListener('change',e=>{if(e.matches)fitSecondPrint();else resetSecondPrint();});
+
 </script></body></html>
