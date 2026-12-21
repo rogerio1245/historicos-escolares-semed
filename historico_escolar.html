@@ -97,7 +97,7 @@
   .sheet:nth-child(2) select::-ms-expand{display:none!important}
   .sheet:nth-child(2) textarea::-webkit-resizer{display:none!important}
 }
-@page{size:A4 portrait;margin:9mm}@media print{body{background:#fff}.app,.no-print{display:none!important}.sheet{box-shadow:none;margin:0;max-width:none;padding:0;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheet input,.sheet textarea{color:#000}.records td textarea{height:auto!important;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere;resize:none}.records td input{white-space:normal}.sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@page{size:A4 portrait;margin:0}@media print{body{background:#fff}.app,.no-print{display:none!important}.sheet{box-shadow:none;margin:0;max-width:none;padding:0;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.sheet input,.sheet textarea{color:#000}.records td textarea{height:auto!important;overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere;resize:none}.records td input{white-space:normal}.sheet{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 @media(max-width:750px){.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet{overflow-x:auto;padding:6mm}.curr{font-size:6pt}.curr th:first-child,.curr td:first-child{width:28%}}
 
 /* V5: restaurar proporções legíveis e distribuir o conteúdo verticalmente na impressão */
@@ -168,6 +168,21 @@
  #paper > .sheet:nth-child(2).print-tight .criteria:not(.obs) { font-size:6.7pt!important; line-height:1.12!important; }
  #paper > .sheet:nth-child(2).print-tight .certificate-block .signature { margin-top:48px!important; }
  #paper > .sheet:nth-child(2).print-tight > .certificate-block { padding-top:4px; }
+}
+
+/* Impressão A4 sem cabeçalhos/rodapés automáticos do navegador.
+   A área útil continua com 192 mm de largura e as folgas de 9 mm
+   são reservadas no próprio documento, sem mudar o conteúdo. */
+@media print {
+  #paper > .sheet {
+    box-sizing: content-box;
+    width: 192mm;
+    max-width: none;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border-top: 9mm solid transparent;
+    border-bottom: 9mm solid transparent;
+  }
 }
 </style></head><body><div class="app">
 <div class="panel"><h1>Histórico Escolar</h1><p>Anadia - AL · SALVE O PREECHIMENTO ANTES DE IMPRIMIR.</p>
